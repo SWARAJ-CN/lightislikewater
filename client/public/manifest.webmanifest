@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Light Is Like Water",
+  "short_name": "Light Is Like Water",
+  "description": "Sail a river of golden light through Toto and Joel’s apartment.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "icons": [
+    { "src": "/icons/compass-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/compass-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/compass-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

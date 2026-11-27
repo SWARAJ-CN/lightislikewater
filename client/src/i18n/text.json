@@ -1,0 +1,978 @@
+{
+  "Install the game?": ["¿Instalar el juego?", "ഗെയിം ഇൻസ്റ്റാൾ ചെയ്യണോ?"],
+  "Launch your adventure from its own app icon.": ["Abre tu aventura desde su propio icono.", "ആപ്പ് ഐക്കണിൽ നിന്ന് നേരിട്ട് കളി തുടങ്ങാം."],
+  "Install game": ["Instalar el juego", "ഗെയിം ഇൻസ്റ്റാൾ ചെയ്യുക"],
+  "Continue in browser": ["Continuar en el navegador", "ബ്രൗസറിൽ തുടരുക"],
+  "In Safari, tap Share, then Add to Home Screen.": ["En Safari, toca Compartir y luego Añadir a pantalla de inicio.", "Safari-യിൽ Share അമർത്തി Add to Home Screen തിരഞ്ഞെടുക്കുക."],
+  "Open your browser menu and look for the install option.": ["Abre el menú del navegador y busca la opción de instalación.", "ബ്രൗസർ മെനുവിൽ ഇൻസ്റ്റാൾ ചെയ്യാനുള്ള ഓപ്ഷൻ നോക്കുക."],
+  "Welcome aboard": [
+    "Bienvenido a bordo",
+    "യാത്രയിലേക്ക് സ്വാഗതം"
+  ],
+  "Language": [
+    "Idioma",
+    "ഭാഷ"
+  ],
+  "Continue as guest": [
+    "Continuar como invitado",
+    "അതിഥിയായി തുടരുക"
+  ],
+  "Continue as {name}": [
+    "Continuar como {name}",
+    "{name} ആയി തുടരുക"
+  ],
+  "Back": [
+    "Volver",
+    "തിരികെ"
+  ],
+  "Sign in": [
+    "Iniciar sesión",
+    "പ്രവേശിക്കുക"
+  ],
+  "Register": [
+    "Registrarse",
+    "രജിസ്റ്റർ ചെയ്യുക"
+  ],
+  "Traveler profile": [
+    "Perfil de viajero",
+    "യാത്രക്കാരന്റെ പ്രൊഫൈൽ"
+  ],
+  "Choose a language for the menus, story and subtitles.": [
+    "Elige el idioma de los menús, la historia y los subtítulos.",
+    "മെനു, കഥ, സംഭാഷണത്തിന്റെ എഴുത്ത് എന്നിവയ്ക്കുള്ള ഭാഷ തിരഞ്ഞെടുക്കൂ."
+  ],
+  "Guest progress is saved on this device.": [
+    "El progreso como invitado se guarda en este dispositivo.",
+    "അതിഥിയുടെ കളി ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും."
+  ],
+  "Cloud profiles are available in the server edition. Your guest journey saves on this device.": [
+    "Los perfiles en la nube están disponibles en la edición con servidor. Tu partida de invitado se guarda aquí.",
+    "ഓൺലൈൻ പതിപ്പിൽ അക്കൗണ്ട് ഉപയോഗിക്കാം. അതിഥിയുടെ കളി ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും."
+  ],
+  "Cloud service is unavailable. Your device save is ready.": [
+    "El servicio en la nube no está disponible. Tu partida local está lista.",
+    "ക്ലൗഡ് സേവനം ഇപ്പോൾ ലഭ്യമല്ല. ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ച കളി തുടരാം."
+  ],
+  "Adventure": [
+    "Aventura",
+    "സാഹസയാത്ര"
+  ],
+  "Chapters": [
+    "Capítulos",
+    "അധ്യായങ്ങൾ"
+  ],
+  "Journal": [
+    "Diario",
+    "യാത്രാക്കുറിപ്പ്"
+  ],
+  "Guest": [
+    "Invitado",
+    "അതിഥി"
+  ],
+  "Settings": [
+    "Ajustes",
+    "ക്രമീകരണങ്ങൾ"
+  ],
+  "A STORY ADVENTURE": [
+    "UNA AVENTURA NARRATIVA",
+    "ഒരു സാഹസകഥ"
+  ],
+  "Two brothers, a Madrid apartment, and a sea hidden in the light.": [
+    "Dos hermanos, un piso en Madrid y un mar escondido en la luz.",
+    "രണ്ട് സഹോദരങ്ങൾ, മാഡ്രിഡിലെ ഒരു വീട്, വെളിച്ചത്തിൽ ഒളിഞ്ഞൊരു കടൽ."
+  ],
+  "Continue Journey": [
+    "Continuar el viaje",
+    "യാത്ര തുടരുക"
+  ],
+  "Begin Journey": [
+    "Comenzar el viaje",
+    "യാത്ര തുടങ്ങുക"
+  ],
+  "Controls": [
+    "Controles",
+    "നിയന്ത്രണങ്ങൾ"
+  ],
+  "STORY ATLAS": [
+    "ATLAS DE LA HISTORIA",
+    "കഥാഭൂപടം"
+  ],
+  "The Chapters": [
+    "Los capítulos",
+    "അധ്യായങ്ങൾ"
+  ],
+  "Cloud profile": [
+    "Perfil en la nube",
+    "ക്ലൗഡ് പ്രൊഫൈൽ"
+  ],
+  "Local save enabled": [
+    "Guardado local activo",
+    "കളി ഇവിടെ സൂക്ഷിക്കും"
+  ],
+  "Sound on": [
+    "Sonido activo",
+    "ശബ്ദം ഓണാണ്"
+  ],
+  "Enable sound": [
+    "Activar sonido",
+    "ശബ്ദം ഓണാക്കുക"
+  ],
+  "Credits": [
+    "Créditos",
+    "അണിയറയിൽ"
+  ],
+  "Chapter": [
+    "Capítulo",
+    "അധ്യായം"
+  ],
+  "CHAPTER": [
+    "CAPÍTULO",
+    "അധ്യായം"
+  ],
+  "CHAPTER COMPLETE": [
+    "CAPÍTULO COMPLETADO",
+    "അധ്യായം പൂർത്തിയായി"
+  ],
+  "locked": [
+    "bloqueado",
+    "പൂട്ടിയിരിക്കുന്നു"
+  ],
+  "open chapter": [
+    "abrir capítulo",
+    "അധ്യായം തുറക്കുക"
+  ],
+  "Opening the apartment…": [
+    "Abriendo el apartamento…",
+    "വീട് തുറക്കുന്നു…"
+  ],
+  "Entering Madrid…": [
+    "Entrando en Madrid…",
+    "മാഡ്രിഡിലേക്ക് കടക്കുന്നു…"
+  ],
+  "Story scene": [
+    "Escena de la historia",
+    "കഥാരംഗം"
+  ],
+  "Skip scene": [
+    "Saltar escena",
+    "രംഗം ഒഴിവാക്കുക"
+  ],
+  "Enter the apartment": [
+    "Entrar en el apartamento",
+    "വീട്ടിലേക്ക് കടക്കുക"
+  ],
+  "Next objective": [
+    "Siguiente objetivo",
+    "അടുത്ത ലക്ഷ്യം"
+  ],
+  "Next chapter": [
+    "Siguiente capítulo",
+    "അടുത്ത അധ്യായം"
+  ],
+  "Open the memory box": [
+    "Abrir la caja de recuerdos",
+    "ഓർമ്മച്ചെപ്പ് തുറക്കുക"
+  ],
+  "Main menu": [
+    "Menú principal",
+    "പ്രധാന മെനു"
+  ],
+  "Chapter treasure": [
+    "Tesoro del capítulo",
+    "അധ്യായത്തിലെ നിധി"
+  ],
+  "Complete “{title}” to unlock.": [
+    "Completa «{title}» para desbloquearlo.",
+    "തുറക്കാൻ “{title}” പൂർത്തിയാക്കൂ."
+  ],
+  "Continue chapter": [
+    "Continuar capítulo",
+    "അധ്യായം തുടരുക"
+  ],
+  "Explore chapter": [
+    "Explorar capítulo",
+    "അധ്യായം കളിക്കുക"
+  ],
+  "Story atlas": [
+    "Atlas de la historia",
+    "കഥാഭൂപടം"
+  ],
+  "Explore the apartment with your brother.": [
+    "Explora el apartamento con tu hermano.",
+    "സഹോദരനൊപ്പം വീട് ചുറ്റിക്കാണൂ."
+  ],
+  "Move": [
+    "Moverse",
+    "നീങ്ങുക"
+  ],
+  "Drag": [
+    "Arrastrar",
+    "വലിക്കുക"
+  ],
+  "Look": [
+    "Mirar",
+    "നോക്കുക"
+  ],
+  "Interact": [
+    "Interactuar",
+    "ഇടപെടുക"
+  ],
+  "Eight treasures lie in the box. Somewhere beneath their feet, the boards still remember the waves.": [
+    "Ocho tesoros descansan en la caja. Bajo sus pies, las tablas aún recuerdan las olas.",
+    "എട്ട് നിധികൾ ചെപ്പിലുണ്ട്. അവരുടെ കാലിനടിയിൽ എവിടെയോ പലകകൾക്ക് ഇന്നും തിരകളെ ഓർമ്മയുണ്ട്."
+  ],
+  "Free exploration unlocked.": [
+    "Exploración libre desbloqueada.",
+    "ഇനി ഇഷ്ടംപോലെ ചുറ്റിക്കാണാം."
+  ],
+  "Sail again": [
+    "Volver a navegar",
+    "വീണ്ടും തുഴയുക"
+  ],
+  "Free exploration": [
+    "Exploración libre",
+    "സ്വതന്ത്ര പര്യവേക്ഷണം"
+  ],
+  "All eight memories collected": [
+    "Ocho recuerdos reunidos",
+    "എട്ട് ഓർമ്മകളും സ്വന്തമായി"
+  ],
+  "Our old courtyard": [
+    "Nuestro antiguo patio",
+    "നമ്മുടെ പഴയ മുറ്റം"
+  ],
+  "The Journal": [
+    "El diario",
+    "യാത്രാക്കുറിപ്പ്"
+  ],
+  "Achievements": [
+    "Logros",
+    "നേട്ടങ്ങൾ"
+  ],
+  "{count} of 8 chapters completed · {treasures} treasures found": [
+    "{count} de 8 capítulos completados · {treasures} tesoros encontrados",
+    "8 അധ്യായങ്ങളിൽ {count} പൂർത്തിയായി · {treasures} നിധികൾ കണ്ടെത്തി"
+  ],
+  "Discover light, learn to sail, and finish the voyage to earn your first honors.": [
+    "Descubre la luz, aprende a remar y termina el viaje para conseguir tus primeros logros.",
+    "വെളിച്ചം കണ്ടെത്തൂ, തുഴയാൻ പഠിക്കൂ, യാത്ര പൂർത്തിയാക്കി നേട്ടങ്ങൾ സ്വന്തമാക്കൂ."
+  ],
+  "Light keeper": [
+    "Guardián de la luz",
+    "വെളിച്ചത്തിന്റെ കാവൽക്കാരൻ"
+  ],
+  "First mate": [
+    "Primer oficial",
+    "തോണിയിലെ കൂട്ടാളി"
+  ],
+  "Keeper of memories": [
+    "Guardián de los recuerdos",
+    "ഓർമ്മകളുടെ കാവൽക്കാരൻ"
+  ],
+  "Adventure paused": [
+    "Aventura en pausa",
+    "യാത്ര താൽക്കാലികമായി നിർത്തി"
+  ],
+  "Resume": [
+    "Reanudar",
+    "തുടരുക"
+  ],
+  "Replay chapter scene": [
+    "Repetir escena del capítulo",
+    "അധ്യായത്തിലെ രംഗം വീണ്ടും കാണുക"
+  ],
+  "New game": [
+    "Nueva partida",
+    "പുതിയ കളി"
+  ],
+  "Save & exit": [
+    "Guardar y salir",
+    "സൂക്ഷിച്ച് പുറത്തുകടക്കുക"
+  ],
+  "Begin a new journey?": [
+    "¿Empezar un nuevo viaje?",
+    "പുതിയ യാത്ര തുടങ്ങണോ?"
+  ],
+  "This replaces the current profile’s local adventure and starts at Chapter I.": [
+    "Esto sustituye la aventura local de este perfil y empieza en el capítulo I.",
+    "ഇപ്പോഴത്തെ കളിക്കു പകരം ഒന്നാം അധ്യായത്തിൽ നിന്ന് പുതിയ യാത്ര തുടങ്ങും."
+  ],
+  "Start over": [
+    "Empezar de nuevo",
+    "ആദ്യം മുതൽ തുടങ്ങുക"
+  ],
+  "Keep journey": [
+    "Conservar el viaje",
+    "ഈ യാത്ര തുടരുക"
+  ],
+  "Take a star sight": [
+    "Medir la posición de la estrella",
+    "നക്ഷത്രത്തിന്റെ ദിശ അളക്കുക"
+  ],
+  "Joel has marked the evening star at 68°. Turn the index arm until its brass point meets the star.": [
+    "Joel ha marcado el lucero a 68°. Gira el brazo hasta que la punta de latón coincida con la estrella.",
+    "ജോയൽ സന്ധ്യാനക്ഷത്രത്തെ 68°ൽ അടയാളപ്പെടുത്തി. പിച്ചളമുന നക്ഷത്രത്തിൽ എത്തുന്നതുവരെ സൂചി തിരിക്കൂ."
+  ],
+  "Index arm": [
+    "Brazo índice",
+    "സൂചി"
+  ],
+  "Record bearing": [
+    "Registrar rumbo",
+    "ദിശ രേഖപ്പെടുത്തുക"
+  ],
+  "Field controls": [
+    "Controles de juego",
+    "കളിയുടെ നിയന്ത്രണങ്ങൾ"
+  ],
+  "Graphics quality": [
+    "Calidad gráfica",
+    "ദൃശ്യ നിലവാരം"
+  ],
+  "Resolution scale": [
+    "Escala de resolución",
+    "ദൃശ്യ മിഴിവ്"
+  ],
+  "Camera sensitivity": [
+    "Sensibilidad de cámara",
+    "ക്യാമറയുടെ സംവേദനക്ഷമത"
+  ],
+  "Master volume": [
+    "Volumen general",
+    "ശബ്ദനില"
+  ],
+  "Sound": [
+    "Sonido",
+    "ശബ്ദം"
+  ],
+  "Muted": [
+    "Silenciado",
+    "ശബ്ദം ഓഫാണ്"
+  ],
+  "On": [
+    "Activado",
+    "ഓൺ"
+  ],
+  "Spoken dialogue": [
+    "Voces",
+    "സംഭാഷണ ശബ്ദം"
+  ],
+  "Display": [
+    "Pantalla",
+    "സ്ക്രീൻ"
+  ],
+  "Fullscreen": [
+    "Pantalla completa",
+    "പൂർണ്ണ സ്ക്രീൻ"
+  ],
+  "Customize controls": [
+    "Personalizar controles",
+    "നിയന്ത്രണങ്ങൾ മാറ്റുക"
+  ],
+  "Username": [
+    "Nombre de usuario",
+    "ഉപയോക്തൃനാമം"
+  ],
+  "Email": [
+    "Correo electrónico",
+    "ഇമെയിൽ"
+  ],
+  "Password": [
+    "Contraseña",
+    "പാസ്‌വേഡ്"
+  ],
+  "Connecting…": [
+    "Conectando…",
+    "ബന്ധിപ്പിക്കുന്നു…"
+  ],
+  "Create account": [
+    "Crear cuenta",
+    "അക്കൗണ്ട് സൃഷ്ടിക്കുക"
+  ],
+  "Your guest adventure saves on this device. Connect an account to carry your journal between devices.": [
+    "Tu partida de invitado se guarda aquí. Conecta una cuenta para llevar tu diario a otros dispositivos.",
+    "അതിഥിയുടെ കളി ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും. മറ്റ് ഉപകരണങ്ങളിലും യാത്ര തുടരാൻ അക്കൗണ്ടിൽ പ്രവേശിക്കൂ."
+  ],
+  "Return to guest profile": [
+    "Volver al perfil de invitado",
+    "അതിഥി പ്രൊഫൈലിലേക്ക് മടങ്ങുക"
+  ],
+  "Signed in as {name}.": [
+    "Has iniciado sesión como {name}.",
+    "{name} ആയി പ്രവേശിച്ചു."
+  ],
+  "Progress is saved on this device.": [
+    "El progreso se guarda en este dispositivo.",
+    "കളി ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ചു."
+  ],
+  "Close dialog": [
+    "Cerrar ventana",
+    "ജാലകം അടയ്ക്കുക"
+  ],
+  "Open journal": [
+    "Abrir diario",
+    "യാത്രാക്കുറിപ്പ് തുറക്കുക"
+  ],
+  "Pause game": [
+    "Pausar partida",
+    "കളി നിർത്തുക"
+  ],
+  "Movement joystick": [
+    "Palanca de movimiento",
+    "നീങ്ങാനുള്ള ജോയ്സ്റ്റിക്ക്"
+  ],
+  "Leave boat": [
+    "Bajar del bote",
+    "വള്ളത്തിൽ നിന്നിറങ്ങുക"
+  ],
+  "Board": [
+    "Embarcar",
+    "വള്ളത്തിൽ കയറുക"
+  ],
+  "Jump": [
+    "Saltar",
+    "ചാടുക"
+  ],
+  "Run": [
+    "Correr",
+    "ഓടുക"
+  ],
+  "Living room": [
+    "Salón",
+    "സ്വീകരണമുറി"
+  ],
+  "Bedroom": [
+    "Dormitorio",
+    "കിടപ്പുമുറി"
+  ],
+  "Kitchen": [
+    "Cocina",
+    "അടുക്കള"
+  ],
+  "Bearing": [
+    "Rumbo",
+    "ദിശ"
+  ],
+  "Raise the light with + at the brass switch.": [
+    "Sube la luz con + junto al interruptor de latón.",
+    "പിച്ചള സ്വിച്ചിനരികെ + അമർത്തി വെളിച്ചം കൂട്ടൂ."
+  ],
+  "Lower the light with − at the brass switch.": [
+    "Baja la luz con − junto al interruptor de latón.",
+    "പിച്ചള സ്വിച്ചിനരികെ − അമർത്തി വെളിച്ചം കുറയ്ക്കൂ."
+  ],
+  "Switch to Joel to reach inside.": [
+    "Cambia a Joel para llegar al interior.",
+    "അകത്ത് എത്താൻ ജോയലിലേക്ക് മാറൂ."
+  ],
+  "Move closer to the golden marker.": [
+    "Acércate a la señal dorada.",
+    "സ്വർണ അടയാളത്തിനരികിലേക്ക് നീങ്ങൂ."
+  ],
+  "Board the little boat to cross this current.": [
+    "Sube al bote para cruzar la corriente.",
+    "ഈ ഒഴുക്ക് കടക്കാൻ വള്ളത്തിൽ കയറൂ."
+  ],
+  "Step through the open pantry panel to find the scale.": [
+    "Cruza el panel abierto de la despensa para encontrar la escama.",
+    "ചെതുമ്പൽ കണ്ടെത്താൻ കലവറയിലെ തുറന്ന പലക കടക്കൂ."
+  ],
+  "Move beside the brass light switch to adjust the tide.": [
+    "Acércate al interruptor de latón para ajustar la marea.",
+    "ഒഴുക്ക് മാറ്റാൻ പിച്ചള സ്വിച്ചിനരികിലേക്ക് നീങ്ങൂ."
+  ],
+  "Inspect the switch first.": [
+    "Examina primero el interruptor.",
+    "ആദ്യം സ്വിച്ച് പരിശോധിക്കൂ."
+  ],
+  "Find the little boat in Chapter IV.": [
+    "Encuentra el bote en el capítulo IV.",
+    "നാലാം അധ്യായത്തിൽ വള്ളം കണ്ടെത്തൂ."
+  ],
+  "Walk up to the boat to board.": [
+    "Acércate al bote para subir.",
+    "കയറാൻ വള്ളത്തിനരികിലേക്ക് നടക്കൂ."
+  ],
+  "There is no room to disembark here.": [
+    "Aquí no hay espacio para desembarcar.",
+    "ഇവിടെ ഇറങ്ങാൻ സ്ഥലമില്ല."
+  ],
+  "Step clear of the doorway to close it.": [
+    "Apártate del umbral para cerrar la puerta.",
+    "വാതിൽ അടയ്ക്കാൻ വഴിയിൽ നിന്ന് മാറൂ."
+  ],
+  "The bedroom door swings open.": [
+    "La puerta del dormitorio se abre.",
+    "കിടപ്പുമുറിയുടെ വാതിൽ തുറന്നു."
+  ],
+  "The bedroom door clicks shut.": [
+    "La puerta del dormitorio se cierra con un clic.",
+    "കിടപ്പുമുറിയുടെ വാതിൽ അടഞ്ഞു."
+  ],
+  "The brass switch hums softly.": [
+    "El interruptor de latón zumba suavemente.",
+    "പിച്ചള സ്വിച്ചിൽ നിന്ന് നേർത്ത മൂളൽ കേൾക്കാം."
+  ],
+  "Follow the floating gold star to your objective.": [
+    "Sigue la estrella dorada hasta tu objetivo.",
+    "ലക്ഷ്യത്തിലെത്താൻ പൊങ്ങിനിൽക്കുന്ന സ്വർണനക്ഷത്രത്തെ പിന്തുടരൂ."
+  ],
+  "Pick up {item}": [
+    "Recoger {item}",
+    "{item} എടുക്കുക"
+  ],
+  "Set down {item}": [
+    "Dejar {item}",
+    "{item} താഴെ വെക്കുക"
+  ],
+  "sketchbook": [
+    "el cuaderno de dibujo",
+    "ചിത്രപ്പുസ്തകം"
+  ],
+  "ceramic vase": [
+    "el jarrón",
+    "പൂപ്പാത്രം"
+  ],
+  "copper kettle": [
+    "la tetera de cobre",
+    "ചെമ്പുകെറ്റിൽ"
+  ],
+  "Family photograph": [
+    "Fotografía familiar",
+    "കുടുംബചിത്രം"
+  ],
+  "Bedroom door": [
+    "Puerta del dormitorio",
+    "കിടപ്പുമുറിയുടെ വാതിൽ"
+  ],
+  "Kitchen dresser": [
+    "Aparador de la cocina",
+    "അടുക്കള അലമാര"
+  ],
+  "Brass light switch": [
+    "Interruptor de latón",
+    "പിച്ചള സ്വിച്ച്"
+  ],
+  "Lantern": [
+    "Farol",
+    "റാന്തൽ"
+  ],
+  "Floating atlas": [
+    "Atlas flotante",
+    "ഒഴുകുന്ന ഭൂപടപ്പുസ്തകം"
+  ],
+  "Little boat": [
+    "Bote",
+    "ചെറുവള്ളം"
+  ],
+  "Balcony window": [
+    "Ventana del balcón",
+    "ബാൽക്കണിയിലെ ജനൽ"
+  ],
+  "Hidden alcove": [
+    "Hueco secreto",
+    "രഹസ്യ അറ"
+  ],
+  "Compass": [
+    "Brújula",
+    "വടക്കുനോക്കി"
+  ],
+  "Sextant": [
+    "Sextante",
+    "സെക്സ്റ്റന്റ്"
+  ],
+  "Memory box": [
+    "Caja de recuerdos",
+    "ഓർമ്മച്ചെപ്പ്"
+  ],
+  "Toto": [
+    "Toto",
+    "ടോട്ടോ"
+  ],
+  "Joel": [
+    "Joel",
+    "ജോയൽ"
+  ],
+  "Mother": [
+    "Madre",
+    "അമ്മ"
+  ],
+  "Father": [
+    "Padre",
+    "അച്ഛൻ"
+  ],
+  "A New Home": [
+    "Un nuevo hogar",
+    "പുതിയ വീട്"
+  ],
+  "The courtyard is a hundred streets away. Joel has brought a little piece of it to Madrid.": [
+    "El patio está a cien calles de aquí. Joel ha traído un pedacito de él a Madrid.",
+    "പഴയ മുറ്റം നൂറ് തെരുവുകൾക്കപ്പുറമാണ്. അതിൽ നിന്നൊരു ചെറിയ ഓർമ്മ ജോയൽ മാഡ്രിഡിലേക്ക് കൊണ്ടുവന്നിട്ടുണ്ട്."
+  ],
+  "Garden shell": [
+    "Concha del jardín",
+    "തോട്ടത്തിലെ കക്ക"
+  ],
+  "Look at the family photograph": [
+    "Mirar la fotografía familiar",
+    "കുടുംബചിത്രം നോക്കൂ"
+  ],
+  "Open the bedroom door": [
+    "Abrir la puerta del dormitorio",
+    "കിടപ്പുമുറിയുടെ വാതിൽ തുറക്കൂ"
+  ],
+  "Find Joel’s garden shell": [
+    "Encontrar la concha de Joel",
+    "ജോയലിന്റെ കക്ക കണ്ടെത്തൂ"
+  ],
+  "Explore the kitchen": [
+    "Explorar la cocina",
+    "അടുക്കള ചുറ്റിക്കാണൂ"
+  ],
+  "Inspect the brass switch": [
+    "Examinar el interruptor de latón",
+    "പിച്ചള സ്വിച്ച് പരിശോധിക്കൂ"
+  ],
+  "The First Discovery": [
+    "El primer descubrimiento",
+    "ആദ്യത്തെ കണ്ടെത്തൽ"
+  ],
+  "When the cinema lights go down, a different light comes on at home.": [
+    "Cuando se apagan las luces del cine, otra luz se enciende en casa.",
+    "സിനിമാശാലയിലെ വിളക്കുകൾ അണയുമ്പോൾ വീട്ടിൽ മറ്റൊരു വെളിച്ചം തെളിയുന്നു."
+  ],
+  "Lantern ember": [
+    "Brasa del farol",
+    "റാന്തലിലെ തീക്കനൽ"
+  ],
+  "Turn on the light": [
+    "Encender la luz",
+    "വെളിച്ചം തെളിക്കൂ"
+  ],
+  "Raise the light to three drops": [
+    "Subir la luz a tres gotas",
+    "വെളിച്ചം മൂന്ന് തുള്ളിയായി കൂട്ടൂ"
+  ],
+  "Catch the lantern ember": [
+    "Atrapar la brasa del farol",
+    "റാന്തലിലെ തീക്കനൽ പിടിക്കൂ"
+  ],
+  "Lower the light to one drop": [
+    "Bajar la luz a una gota",
+    "വെളിച്ചം ഒരു തുള്ളിയായി കുറയ്ക്കൂ"
+  ],
+  "The Golden Flood": [
+    "La inundación dorada",
+    "പൊൻവെള്ളപ്പൊക്കം"
+  ],
+  "A glowing tide carries the brothers’ belongings across the room.": [
+    "Una marea luminosa arrastra por la habitación las cosas de los hermanos.",
+    "തിളങ്ങുന്ന വേലിയേറ്റത്തിൽ സഹോദരങ്ങളുടെ സാധനങ്ങൾ മുറിയിലൂടെ ഒഴുകുന്നു."
+  ],
+  "Watermarked atlas": [
+    "Atlas con huellas de agua",
+    "വെള്ളപ്പാടുള്ള ഭൂപടപ്പുസ്തകം"
+  ],
+  "Raise the tide to three drops": [
+    "Subir la marea a tres gotas",
+    "ഒഴുക്ക് മൂന്ന് തുള്ളിയായി കൂട്ടൂ"
+  ],
+  "Rescue the floating atlas": [
+    "Rescatar el atlas flotante",
+    "ഒഴുകുന്ന ഭൂപടപ്പുസ്തകം വീണ്ടെടുക്കൂ"
+  ],
+  "Dry the atlas on the dresser": [
+    "Secar el atlas en el aparador",
+    "ഭൂപടപ്പുസ്തകം അലമാരയിൽ വെച്ച് ഉണക്കൂ"
+  ],
+  "The Little Boat": [
+    "El pequeño bote",
+    "ചെറുവള്ളം"
+  ],
+  "A little wooden hull waits in the shallows. Beyond the sofa lies open water.": [
+    "Un bote de madera espera en las aguas poco profundas. Más allá del sofá espera el mar abierto.",
+    "ആഴം കുറഞ്ഞ വെള്ളത്തിൽ ഒരു മരവള്ളം കിടക്കുന്നു. സോഫയ്ക്കപ്പുറം തുറന്ന കടലാണ്."
+  ],
+  "Brass oarlock": [
+    "Chumacera de latón",
+    "പിച്ചളത്തുഴവളയം"
+  ],
+  "Board the little boat": [
+    "Subir al pequeño bote",
+    "ചെറുവള്ളത്തിൽ കയറൂ"
+  ],
+  "Sail to the balcony window": [
+    "Navegar hasta la ventana del balcón",
+    "ബാൽക്കണിയിലെ ജനലിലേക്കു തുഴയൂ"
+  ],
+  "Sail to the lantern buoy": [
+    "Navegar hasta el farol flotante",
+    "പൊങ്ങിക്കിടക്കുന്ന റാന്തലിലേക്കു തുഴയൂ"
+  ],
+  "The Underwater Apartment": [
+    "El apartamento sumergido",
+    "വെള്ളത്തിനടിയിലെ വീട്"
+  ],
+  "The water turns green. A school of fish slips behind the kitchen walls.": [
+    "El agua se vuelve verde. Un banco de peces se pierde tras las paredes de la cocina.",
+    "വെള്ളം പച്ചനിറമാകുന്നു. ഒരു കൂട്ടം മീനുകൾ അടുക്കളച്ചുവരിനു പിന്നിലേക്ക് നീന്തിമറയുന്നു."
+  ],
+  "Golden scale": [
+    "Escama dorada",
+    "പൊൻചെതുമ്പൽ"
+  ],
+  "Follow the fish into the kitchen": [
+    "Seguir a los peces hasta la cocina",
+    "മീനുകളെ പിന്തുടർന്ന് അടുക്കളയിലേക്ക് പോകൂ"
+  ],
+  "Open the hidden alcove as Joel": [
+    "Abrir el hueco secreto con Joel",
+    "ജോയലായി രഹസ്യ അറ തുറക്കൂ"
+  ],
+  "Gather a golden scale": [
+    "Recoger una escama dorada",
+    "പൊൻചെതുമ്പൽ എടുക്കൂ"
+  ],
+  "The Great Expedition": [
+    "La gran expedición",
+    "മഹാപര്യവേക്ഷണം"
+  ],
+  "Ordinary rooms acquire a north star, a horizon and a secret destination.": [
+    "Las habitaciones de siempre tienen ahora una estrella polar, un horizonte y un destino secreto.",
+    "പതിവ് മുറികൾക്ക് ഇപ്പോൾ ഒരു ധ്രുവനക്ഷത്രവും ചക്രവാളവും രഹസ്യലക്ഷ്യവുമുണ്ട്."
+  ],
+  "Pocket compass": [
+    "Brújula de bolsillo",
+    "കൈവടക്കുനോക്കി"
+  ],
+  "Recover the pocket compass": [
+    "Recuperar la brújula de bolsillo",
+    "കൈവടക്കുനോക്കി വീണ്ടെടുക്കൂ"
+  ],
+  "Follow the compass north": [
+    "Seguir la brújula hacia el norte",
+    "വടക്കുനോക്കി കാണിക്കുന്ന ദിശയിൽ നീങ്ങൂ"
+  ],
+  "Take a bearing with the sextant": [
+    "Medir el rumbo con el sextante",
+    "സെക്സ്റ്റന്റ് ഉപയോഗിച്ച് ദിശ അളക്കൂ"
+  ],
+  "The Night of Light": [
+    "La noche de la luz",
+    "വെളിച്ചത്തിന്റെ രാത്രി"
+  ],
+  "Night falls over Madrid. A last great wave gathers at the switch.": [
+    "Cae la noche sobre Madrid. Una última gran ola se forma en el interruptor.",
+    "മാഡ്രിഡിൽ രാത്രിയാകുന്നു. സ്വിച്ചിനരികിൽ അവസാനത്തെ വലിയ തിര ഉയരുന്നു."
+  ],
+  "Evening star": [
+    "Lucero de la tarde",
+    "സന്ധ്യാനക്ഷത്രം"
+  ],
+  "Raise the light to four drops": [
+    "Subir la luz a cuatro gotas",
+    "വെളിച്ചം നാല് തുള്ളിയായി കൂട്ടൂ"
+  ],
+  "Board for the night voyage": [
+    "Embarcar para el viaje nocturno",
+    "രാത്രിയാത്രയ്ക്കായി വള്ളത്തിൽ കയറൂ"
+  ],
+  "Catch the evening star by boat": [
+    "Atrapar el lucero desde el bote",
+    "വള്ളത്തിൽ കയറി സന്ധ്യാനക്ഷത്രം പിടിക്കൂ"
+  ],
+  "The Golden Memory": [
+    "El recuerdo dorado",
+    "സുവർണ്ണസ്മൃതി"
+  ],
+  "When morning returns, the greatest sea in Madrid fits inside a wooden box.": [
+    "Al volver la mañana, el mayor mar de Madrid cabe en una caja de madera.",
+    "നേരം പുലരുമ്പോൾ മാഡ്രിഡിലെ ഏറ്റവും വലിയ കടൽ ഒരു മരച്ചെപ്പിലൊതുങ്ങുന്നു."
+  ],
+  "Brothers’ keepsake": [
+    "Recuerdo de los hermanos",
+    "സഹോദരങ്ങളുടെ ഓർമ്മസമ്മാനം"
+  ],
+  "Drain the tide to one drop": [
+    "Bajar la marea a una gota",
+    "ഒഴുക്ക് ഒരു തുള്ളിയായി കുറയ്ക്കൂ"
+  ],
+  "Return to the family photograph": [
+    "Volver a la fotografía familiar",
+    "കുടുംബചിത്രത്തിനരികിലേക്ക് മടങ്ങൂ"
+  ],
+  "Seal the brothers’ memory box": [
+    "Cerrar la caja de recuerdos de los hermanos",
+    "സഹോദരങ്ങളുടെ ഓർമ്മച്ചെപ്പ് അടയ്ക്കൂ"
+  ],
+  "Drag to orbit the camera. Scroll to zoom. Select any key below to rebind it.": [
+    "Arrastra para girar la cámara y usa la rueda para acercarte. Selecciona una tecla para cambiarla.",
+    "ക്യാമറ തിരിക്കാൻ വലിക്കൂ. അടുത്തു കാണാൻ സ്ക്രോൾ ചെയ്യൂ. കീ മാറ്റാൻ താഴെ തിരഞ്ഞെടുക്കൂ."
+  ],
+  "Adjust light at switch": [
+    "Regular la luz en el interruptor",
+    "സ്വിച്ചിനരികിൽ വെളിച്ചം മാറ്റുക"
+  ],
+  "Pause": [
+    "Pausa",
+    "താൽക്കാലികമായി നിർത്തുക"
+  ],
+  "On a touchscreen, drag the left stick to move and swipe the room to look around. Aboard the boat, hold forward to row, pull back to reverse, and steer sideways. Release to glide.": [
+    "En una pantalla táctil, usa la palanca izquierda para moverte y desliza el dedo por la habitación para mirar. En el bote, empuja para remar, tira para retroceder y mueve a los lados para girar. Suelta para dejarte llevar.",
+    "ടച്ച് സ്ക്രീനിൽ നീങ്ങാൻ ഇടത്തെ ജോയ്സ്റ്റിക്ക് വലിക്കൂ. ചുറ്റും നോക്കാൻ മുറിയുടെ ദൃശ്യത്തിൽ വിരൽ നീക്കൂ. വള്ളത്തിൽ മുന്നോട്ട് തുഴയാൻ മുന്നിലേക്കും പിന്നോട്ട് തുഴയാൻ പിന്നിലേക്കും തിരിയാൻ വശങ്ങളിലേക്കും നീക്കൂ. വിട്ടാൽ വള്ളം തനിയെ ഒഴുകും."
+  ],
+  "Restore keys": [
+    "Restablecer teclas",
+    "പഴയ കീകൾ തിരികെ വെക്കുക"
+  ],
+  "An original interactive adaptation of the brothers’ voyage in Gabriel García Márquez’s “Light Is Like Water.”": [
+    "Adaptación interactiva original del viaje de los hermanos en «La luz es como el agua», de Gabriel García Márquez.",
+    "ഗബ്രിയേൽ ഗാർസിയ മാർകേസിന്റെ ‘വെളിച്ചം ജലം പോലെയാണ്’ എന്ന കഥയിലെ സഹോദരങ്ങളുടെ യാത്രയെ ആസ്പദമാക്കിയുള്ള കളി."
+  ],
+  "Apartment design, character models, dialogue and the in-game score were created for this game. Original character textures, chapter illustrations and title artwork were generated for this edition. The facial meshes incorporate adapted MediaPipe landmarks under Apache License 2.0.": [
+    "El apartamento, los personajes, los diálogos y la música del juego se crearon para esta obra. Las texturas de los personajes, las ilustraciones y la portada se generaron para esta edición. Los rostros incorporan puntos de referencia de MediaPipe adaptados bajo la licencia Apache 2.0.",
+    "വീടിന്റെ രൂപകൽപ്പനയും കഥാപാത്രങ്ങളും സംഭാഷണവും കളിയിലെ സംഗീതവും ഈ കളിക്കായി സൃഷ്ടിച്ചതാണ്. കഥാപാത്രങ്ങളുടെ ദൃശ്യപ്രതലങ്ങളും അധ്യായചിത്രങ്ങളും മുഖചിത്രവും ഈ പതിപ്പിനായി നിർമിച്ചു. മുഖങ്ങളുടെ രൂപത്തിന് Apache License 2.0 പ്രകാരമുള്ള MediaPipe അടയാളങ്ങൾ ഉപയോഗിച്ചു."
+  ],
+  "Menu music: “Ambient Cinematic” by Leberch. Wooden footsteps by PanosA, door recordings by hannagreen and paddle strokes by brunoboselli, via Freesound and Pixabay.": [
+    "Música del menú: «Ambient Cinematic», de Leberch. Pasos sobre madera de PanosA, puertas de hannagreen y remadas de brunoboselli, a través de Freesound y Pixabay.",
+    "മെനുവിലെ സംഗീതം Leberch ഒരുക്കിയ ‘Ambient Cinematic’. മരത്തറയിലെ കാലടികൾ PanosA, വാതിലിന്റെ ശബ്ദം hannagreen, തുഴച്ചിൽ brunoboselli. ഉറവിടങ്ങൾ Freesound, Pixabay."
+  ],
+  "Malayalam dialogue uses the Arjun and Meera Piper voices. English dialogue uses Kokoro. Room materials and scanned furnishings are from Poly Haven. The Madrid photograph is by Zarateman. The paintings are by Antonio Joli and Pieter de Hooch. The carpet reproduction comes from the Cleveland Museum of Art. The game animates each performance from its recorded sound.": [
+    "El diálogo en malabar usa las voces Arjun y Meera de Piper y el inglés usa Kokoro. Los materiales y muebles escaneados son de Poly Haven. La foto de Madrid es de Zarateman, las pinturas de Antonio Joli y Pieter de Hooch y la reproducción de la alfombra del Cleveland Museum of Art. El sonido grabado guía la animación.",
+    "മലയാള സംഭാഷണത്തിന് Piper-ലെ അർജുൻ, മീര ശബ്ദങ്ങളും ഇംഗ്ലീഷിന് Kokoroയും ഉപയോഗിച്ചു. മുറിയിലെ പ്രതലങ്ങളും ഫർണിച്ചർ സ്കാനുകളും Poly Haven-ൽ നിന്നുള്ളതാണ്. മാഡ്രിഡിന്റെ ചിത്രം Zarateman എടുത്തതാണ്. ചിത്രകാരന്മാർ Antonio Joli, Pieter de Hooch. പരവതാനിയുടെ പകർപ്പ് Cleveland Museum of Art-ൽ നിന്നാണ്. ശബ്ദരേഖയ്ക്കനുസരിച്ചാണ് കഥാപാത്രങ്ങളുടെ ചലനം."
+  ],
+  "Built with React, Three.js, React Three Fiber and the MERN stack.": [
+    "Desarrollado con React, Three.js, React Three Fiber y MERN.",
+    "React, Three.js, React Three Fiber, MERN എന്നിവ ഉപയോഗിച്ച് നിർമിച്ചു."
+  ],
+  "3D graphics could not start.": [
+    "No se pudieron iniciar los gráficos 3D.",
+    "ത്രിമാന ദൃശ്യം തുടങ്ങാൻ കഴിഞ്ഞില്ല."
+  ],
+  "Retry with WebGL": [
+    "Reintentar con WebGL",
+    "WebGL ഉപയോഗിച്ച് വീണ്ടും ശ്രമിക്കുക"
+  ],
+  "Enable WebGL 2 or WebGPU to explore the apartment.": [
+    "Activa WebGL 2 o WebGPU para explorar el apartamento.",
+    "വീട് ചുറ്റിക്കാണാൻ WebGL 2 അല്ലെങ്കിൽ WebGPU പ്രവർത്തനക്ഷമമാക്കൂ."
+  ],
+  "Move forward": [
+    "Avanzar",
+    "മുന്നോട്ട് നീങ്ങുക"
+  ],
+  "Move backward": [
+    "Retroceder",
+    "പിന്നോട്ട് നീങ്ങുക"
+  ],
+  "Move left": [
+    "Ir a la izquierda",
+    "ഇടത്തോട്ട് നീങ്ങുക"
+  ],
+  "Move right": [
+    "Ir a la derecha",
+    "വലത്തോട്ട് നീങ്ങുക"
+  ],
+  "Switch brother": [
+    "Cambiar de hermano",
+    "സഹോദരനെ മാറ്റുക"
+  ],
+  "Board / leave boat": [
+    "Subir o bajar del bote",
+    "വള്ളത്തിൽ കയറുക / ഇറങ്ങുക"
+  ],
+  "Press a key…": [
+    "Pulsa una tecla…",
+    "ഒരു കീ അമർത്തൂ…"
+  ],
+  "Auto": [
+    "Automática",
+    "സ്വയമേവ"
+  ],
+  "High": [
+    "Alta",
+    "ഉയർന്നത്"
+  ],
+  "Low": [
+    "Baja",
+    "കുറഞ്ഞത്"
+  ],
+  "Choose a letter, digit, arrow, Shift or Space.": [
+    "Elige una letra, un número, una flecha, Mayús o Espacio.",
+    "അക്ഷരം, അക്കം, അമ്പടയാളം, Shift അല്ലെങ്കിൽ Space തിരഞ്ഞെടുക്കൂ."
+  ],
+  "Fullscreen is unavailable in this window.": [
+    "Esta ventana no admite pantalla completa.",
+    "ഈ ജാലകത്തിൽ പൂർണ്ണ സ്ക്രീൻ ലഭ്യമല്ല."
+  ],
+  "Fullscreen is unavailable in this browser.": [
+    "Este navegador no admite pantalla completa.",
+    "ഈ ബ്രൗസറിൽ പൂർണ്ണ സ്ക്രീൻ ലഭ്യമല്ല."
+  ],
+  "Cloud saves are offline. Your adventure is saved on this device.": [
+    "El guardado en la nube está desconectado. Tu aventura se guarda en este dispositivo.",
+    "ക്ലൗഡ് സേവനം ലഭ്യമല്ല. യാത്ര ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും."
+  ],
+  "Email or password is incorrect.": [
+    "El correo o la contraseña son incorrectos.",
+    "ഇമെയിലോ പാസ്‌വേഡോ തെറ്റാണ്."
+  ],
+  "An account already uses this email.": [
+    "Ya existe una cuenta con este correo.",
+    "ഈ ഇമെയിലിൽ ഒരു അക്കൗണ്ട് നിലവിലുണ്ട്."
+  ],
+  "Enter a valid email and password.": [
+    "Introduce un correo válido y una contraseña.",
+    "സാധുവായ ഇമെയിലും പാസ്‌വേഡും നൽകൂ."
+  ],
+  "Use a 2–32 character username and a password of at least 10 characters.": [
+    "Usa un nombre de 2 a 32 caracteres y una contraseña de al menos 10.",
+    "2 മുതൽ 32 വരെ അക്ഷരങ്ങളുള്ള പേരും കുറഞ്ഞത് 10 അക്ഷരങ്ങളുള്ള പാസ്‌വേഡും നൽകൂ."
+  ],
+  "Too many attempts. Try again in ten minutes.": [
+    "Demasiados intentos. Vuelve a probar en diez minutos.",
+    "ശ്രമങ്ങൾ കൂടുതലായി. പത്ത് മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ."
+  ],
+  "Sign in again to use your cloud save.": [
+    "Vuelve a iniciar sesión para usar tu partida en la nube.",
+    "ക്ലൗഡ് സേവ് ഉപയോഗിക്കാൻ വീണ്ടും പ്രവേശിക്കൂ."
+  ],
+  "Cloud saved": [
+    "Guardado en la nube",
+    "ക്ലൗഡിൽ സൂക്ഷിച്ചു"
+  ],
+  "Main navigation": [
+    "Navegación principal",
+    "പ്രധാന മെനു"
+  ],
+  "Decrease light": [
+    "Bajar la luz",
+    "വെളിച്ചം കുറയ്ക്കുക"
+  ],
+  "Increase light": [
+    "Subir la luz",
+    "വെളിച്ചം കൂട്ടുക"
+  ],
+  "Sextant angle": [
+    "Ángulo del sextante",
+    "സെക്സ്റ്റന്റിന്റെ കോണം"
+  ],
+  "Toto and Joel with their parents in the courtyard of their former home": [
+    "Toto y Joel con sus padres en el patio de su antigua casa",
+    "പഴയ വീടിന്റെ മുറ്റത്ത് ടോട്ടോയും ജോയലും മാതാപിതാക്കൾക്കൊപ്പം"
+  ],
+  "Story opening": ["Prólogo", "ആമുഖം"],
+  "Replay opening": ["Volver a ver el prólogo", "ആമുഖം വീണ്ടും കാണുക"],
+  "Pause opening": ["Pausar el prólogo", "ആമുഖം തൽക്കാലം നിർത്തുക"],
+  "Mute sound": ["Silenciar", "ശബ്ദം നിർത്തുക"],
+  "Skip intro": ["Saltar el prólogo", "ആമുഖം ഒഴിവാക്കുക"],
+  "Next line": ["Siguiente frase", "അടുത്ത വരി"],
+  "A Quiet Evening": ["Una tarde tranquila", "ശാന്തമായ ഒരു സന്ധ്യ"],
+  "A Strange Discovery": ["Un extraño descubrimiento", "വിചിത്രമായ ഒരു കണ്ടെത്തൽ"],
+  "The Next Evening": ["La noche siguiente", "അടുത്ത സന്ധ്യയിൽ"],
+  "The Impossible": ["Lo imposible", "അസാധ്യമായത്"],
+  "The Adventure Begins": ["Comienza la aventura", "സാഹസികയാത്ര തുടങ്ങുന്നു"],
+  "Narrator": ["Narración", "കഥാകാരി"],
+  "A MAGICAL ADVENTURE": ["UNA AVENTURA MÁGICA", "ഒരു മാന്ത്രിക സാഹസികയാത്ര"],
+  "PRESS ANY KEY TO CONTINUE": ["PULSA UNA TECLA PARA CONTINUAR", "തുടരാൻ ഏതെങ്കിലും കീ അമർത്തുക"]
+}

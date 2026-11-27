@@ -1,0 +1,1 @@
+{"name":"@light/server","private":true,"type":"module","scripts":{"dev":"node --watch --env-file-if-exists=../.env server.js"},"dependencies":{"express":"5.3.0","mongoose":"9.12.3","jsonwebtoken":"9.0.3","bcryptjs":"3.0.3"}}

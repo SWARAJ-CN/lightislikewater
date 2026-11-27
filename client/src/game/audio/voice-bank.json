@@ -1,0 +1,277 @@
+{
+ "Mother: Unpack your treasures, boys. Even a small room can hold a memory.": {
+  "file": "mother-5d39cc41e.mp3",
+  "duration": 3.702,
+  "mouth": "AAAAkH8L0nQE6VsD8lQA300AUDkcTC84qoIKtYQIlTUDCgARsToL8VMCdikBHAAxRRYt22sE51MCaAlAPgBw10sB00oBu0EBMQE7LQA4AAAAAAAAyEkA610A8VYA42cA0lMBlzQDiC8CgS0BLQYlNAFALwA7FQAaAAAAAAAAAAAAbyMK608H5koP30sHeCYO5F4F8lQA7VEG608INQBCRgBYTQBhLwMv8VUAx4gBtpsBy4IB71gAiTMAuUMA7FMC0UoDxUcCsUIBlDUAkjMAYikIEgAbJgArtkECbCsqJRYOuEYB71gA5FgAdygG10sB4E4A8FQA0WIQ0WgL7VQBrlMBcEMMZRsWURgLPxEKIQAlAAAAAAAA"
+ },
+ "Joel: Even a boat? A very small one?": {
+  "file": "joel-2aeb847eb.mp3",
+  "duration": 1.704,
+  "mouth": "AAAAqToC608I6UoPfykN8VQB8lQA8VQB7lUDYSIAxVQC3mwA32sA2WIAnTkAAAAADgINAAAAaSMDdSkBji4L71MEzz4h2EcMy0YBJAAsJAAtIQAqqj0B8VYAtZYBsowAwmgAr0MAhi8AolQAdncBdjgUgi0AkjMAeCsBHwkNAAAA"
+ },
+ "Father: Find me a patch of sea on the fifth floor, and we\u2019ll talk.": {
+  "file": "father-d92185f77.mp3",
+  "duration": 3.698,
+  "mouth": "AAAAAAAAnSwt4WgByYQB6VwC8FMD8VUA8VUA8VMC6FAB5U8B3EwC3UwDkDIAAAAAdjYEdy8isFMG41kB5WACxEcBAwAKKQBSvkIAjzIDJQBJMABEKwA+JAA2nDQI2EsBuj8FwUICx0UBtEABr0cBy1ABzk8C00oCsj0CFQAdCQAKJgUk8lQAzUkAFQEZBgEGIgsGAAAAAAAAZR4QuD8C8lQA8lQA8lQAuUAAhi8ATR4AKRIAFw4AAAAAAAAAAAAAAAAAAAAAvkIC604L6VEJ7VYC8FQBukEE8lQA8lQA8lQBbCYAHgBFNQBKVRYztT4W7VoA7VoA7FsB5FgBhEICQzMDBwcCAAAACwYDGQYNBgIEAAAAAAAA"
+ },
+ "Toto: Come on. Let\u2019s look.": {
+  "file": "toto-2ea3b8376.mp3",
+  "duration": 0.965,
+  "mouth": "AAAAIAoG0VMD8VUAxYoBy4AC8lUA8VQA7lcB7VQEvkICHQAkIAAppToA5FEA0k4Blj4DWBwJHwIcFAAdHwAcLBMDHQ4CAAAAAAAA"
+ },
+ "Joel: Go on, Toto. Just one little click.": {
+  "file": "joel-7904e0b39.mp3",
+  "duration": 1.966,
+  "mouth": "AAAAWQRP7lkA7VsA4WkAn7cBvoUL8lQA7VIACAEIGwEgKAgh6V8B8FcAukEAFgUOwUQC0E0EzE0AskUApDsAdSkAKA4AAAAAiSgZ71QDtUIFIQAqDAAPURwKkTMAsD4A3mwA5V8E8lQA7lMA3k8BnTgCuEoAVSMAAAAAAAAAu0MCqzsHgysHAAAAAAAAAAAAAAAAAAAA"
+ },
+ "Toto: Put your hand here. Can you feel it running under the boards?": {
+  "file": "toto-836802f25.mp3",
+  "duration": 2.383,
+  "mouth": "AAAAhTUC8lQAch0m8VUA3lwM5FcJ6VwC5GIC7FsB408AJwQmGAEa1UoB7FIBx0QFqTgOkjcJbisDNRAQJQ8CGgsCAAAAAAAAx0QD8lQA8lQA8VQBNwcvGgEe3ksG8VQB8FYB71cBuVsBkToA1FYBwoMI3k4J3UwHzUgAykoEy0gEuUAEsD0CrjwBozgBSBkAs0oA01cAw28AlVwEmzENaiUAGQEcIQAqHQAlDgARAAAAAAAA"
+ },
+ "Toto: Our atlas is afloat. Let\u2019s catch it before it sails out of sight.": {
+  "file": "toto-f1280a333.mp3",
+  "duration": 2.651,
+  "mouth": "AAAAkUIC5VMItWAOvoAPsJYK0noB3FAA8VUA504HJQAw71MB20wBwkAK6lIBJAgWFgQT2EwA71YB31IBxEcApzsATxsBHgAgAAAAFAcBAAAAwUQA8lQAPxIPHAAjSRMi5VYJ4mMD71YBJAAv8VQB8lQA3E8A21IAMw0Zx0wA7VoA71YC10sBHwIfIQAr8lQB7lcB6F0AqTsG4VYDxHwHx1cKwEsCIwMmIwAsfyoZrnsOqUkPozgCjjEBMhEBDgQDFAgGIRABCwUC"
+ },
+ "Joel: Wait for the chair to rise. Then we can reach it.": {
+  "file": "joel-f7d891619.mp3",
+  "duration": 2.739,
+  "mouth": "AAAAjDEAtUAA52EA8FQC8VMDlDMAAAAAAAAA51IB8lUA7VMB8VQCcygAFwAeGwAp8VQB7VYD6VEL00oDLhAAFgAb00oAwEkAvk4Ay4ECqIUBepADfGsGlDwDmTYCjTEBGgEbFAAaEQAWBAAGAAAAAAAAAAAAeCoAeSoA71YB4WUC03gB8lUA5WQA3VEAyFkA8lQB51ABPhUCJg4I6FUC8VUA6FQAy0oAwlAEzEcBqjsAAAAAGwAjkzMIyUoCpkAFcScDAAAACgIIAAAAAAAA"
+ },
+ "Joel: Permission to come aboard, Captain?": {
+  "file": "joel-ba4da1d12.mp3",
+  "duration": 1.79,
+  "mouth": "AAAAGQoCv0wC61sB8VYA8lQA6lUG8lQAJAAvIAAqx0UB1loC8VYA6FIAs0AAAAAAHgAm0kkAShoAJwwLvmYF5mMA5GUA4GoAlTQAbysC8VUA52EA5GECpDUILA4DDQAMNCIchpATeIsQUDMCAAAAAAAAozkBmTkDjDEAkTIAeywAKhECAAAA"
+ },
+ "Toto: Take the bow. When I dip the oar, lean with me.": {
+  "file": "toto-20a747492.mp3",
+  "duration": 2.118,
+  "mouth": "AAAAGQAg8FMC404BQx4FyEQG8VQA51IC7FoB52AB6V4A7lkA108A0U4C1EoCuVIT0EcGjjIAUAw4xUQBORQASBgVyUUBykYBu0oAx08AulgAk1YCdDEdaB4UFgAmEAAYHA4FCwUBAAAAVR4Ay0gA71YB8lQA8lUA7VoA71MDIgkT1EoA8VQB7VMEwkIJpzsDjDICRxYSFAAbAAAAEgwB"
+ },
+ "Joel: They know a way through. Let me lead.": {
+  "file": "joel-1f4b871cd.mp3",
+  "duration": 2.103,
+  "mouth": "AAAAXCECPRUG7lQD8FMC8VUB8VUA8FYByn4EtpgBzXcB4GoA41gAu0EBojgClzgAuVEA4k8Dv0EDkDEEAAAACQEJOQUjlzcFjzEMjTUCeS4AbCwAVCQCAAAAAAAAAAAAOhkBtEYA6F8BrKYDlkIGMRQC8VYA8VUA7lkBzE8A3U4B1UkDw0IEvEACtz8CozkBYiIAjDADgDEEIQ4OAAAA"
+ },
+ "Toto: I see them. Little tails, just behind the dresser.": {
+  "file": "toto-7001ecb0f.mp3",
+  "duration": 2.38,
+  "mouth": "AAAAYzoMwkMELgMwHwAo404D8lQAzEcA71cB5GED8lUA1EoAzEgA8VQB8VQB51UA314AokAANBEIJQIo1UkNyEILvUQHoFEEh0kAezgAGwIbEgAXCwAOAAAAAAAAAAAACQAQ8lQA8FUBKQIvJAwC7VoA0HkC1mgDz3cG71cB8lQA8lQAtD4AJQBL71MB1WcIoWcKIQAoHgAmrjwCrDoJljMKfysIaCUDMxQOIhQDEAcBAAAA"
+ },
+ "Toto: A captain needs two things. A direction and someone to share it with.": {
+  "file": "toto-c3ab7cc87.mp3",
+  "duration": 2.87,
+  "mouth": "AAAASxsCwEcOqZ4LuZgBWicAkTAc8lQB8lQA8lQB8lQA00kAJgIsGAAeIQIi8VMC8lQA00kCQhcH71IE2EkLuUIIpz0AnDgAfi0CGAAfFwAdCwAMAAAAAAAAAAAARBgBrDsE8lQA8FcA224CyIAFZSkBHwArIwAw8VQB8FUB7FIAukYBy0cAyEYAJgAxJwAy5FkB4GMB8lUA7lQA11oB1UoAShgSnTUHlTAMHgAqHAAr6lEC4k0K0kQZy1MHnT0Anj8Aqz8DljcEWx8IGQMWCQIHAAAAAAAA"
+ },
+ "Joel: I\u2019ll watch the star. You keep us steady.": {
+  "file": "joel-306ad332a.mp3",
+  "duration": 2.346,
+  "mouth": "AAAAengPwn4MxoYD7FwA71gA1UsA308Ay4MAvpIB7VUBLBQAGAAjFwAcAAAA2ksB1EkBHQAjHQEjEwAY1UoD6lsD0FoBrGICnUkFmDYJpTkDnjcCayMMAAAAAAAAAAAAiTEB3U0B8VMC51MAAAAAHwYUlSoi8VQByUYALhABwY8B22wDIgImIAImFgAcUyIH6lYG4mEGqTsB2kwBuUABuD8CxkUAuUEAjDIALRIBAAAA"
+ },
+ "Joel: Leave one lamp burning, so we can always find our way home.": {
+  "file": "joel-6ccd2562e.mp3",
+  "duration": 2.874,
+  "mouth": "AAAAcigAyUYC6kwN6EwM8VMBgS0EVhsNmDUAwZAAxIMG8lQA8lUA8VUA5FYC7FUD21UGqUsDLxEAAAAAAAAAjzYE5lkI51cH2UoEzEcAtEABqjsAsD4AhzIBGg0BFwAdIwAr8VUB1U0A3kwCAAAAtjkR8VUAdygNAAAAn7gBy4MA42YApD0A8FYA8lQBKwA1IwAsAAAAiX4Crm0V2VIF2kwArzsNslcTvFYDjTMAsEMA1ksH0UgDsT0BQxoaLTAKqmIAj10Ac0gAYiUAWCEBZyQAMxMBAAAA"
+ },
+ "Toto: Tie the painter to my wrist. We cross together.": {
+  "file": "toto-e4dedceb8.mp3",
+  "duration": 2.085,
+  "mouth": "AAAAJgAqrKMFw4oC8VUA8lQA0UkAt0MQ71ME8VQB7FIA8lQBwUMBLgEy61IA4GAB0EsLyE4A3FYC4EwJqz0GaiQMIQAqHgAmCAAKAgACAAAAAAAAAAAAtj8A8lQAdyoBRDsE610Ay4IAxYkB2lYGKAAzHwAm1EkCwkQA8VQB6VgDtkEC1UoDwUMGpzUQlTYHcykHQBgPGg0DAAAAAAAA"
+ },
+ "Toto: If we let the light out, will the adventure still be here?": {
+  "file": "toto-cda47c26e.mp3",
+  "duration": 2.308,
+  "mouth": "AAAAeyoBIwcX7VMA8lQA8VYA8FUCUR0B8lQB8lQA7lgA6VYE3ksGxEMElWkWengZgnQBjD4AShoBFQAaGQAgCwANHQ8EAAAAAAAAhS8A8FcA7VYA8lQA8lQA8lQAoTgA6lwB4WcC71cBOAkrgiIi1koERwo1JwAyFwAd1UsC4FQBlzYAuEABxkQBlzQCKQoVu0EBxUIFsjkNgyEvcSoaVy0PMRsRHhICDQUDAAAA"
+ },
+ "Mother: Tell me what the water sounded like. Start there.": {
+  "file": "mother-bde830b06.mp3",
+  "duration": 2.766,
+  "mouth": "AAAAJwMnJQEuXSJbyIED2HIB8lUA8lQA8VQB8lUA61cA61kDaCUBAAAA5U8C8lQBykcAkTMA00sAz3YBqqkCxXkDxEUG4E8Ev0IDLgA/PwBPRwBazE8Cs1cPxF0C6lwB8lQAjSgc20wBbiYBSxgMpz0AiHgCb0wSeSwEYiEEMA8DAAAADwAVAAAAAAAAAAAAAAAAHgAkOQJFNwBEMQA+6V0CsqAB5WEC71QCkjMAAAAAxUkL71QD4E0DzUoCuUYEtEoDtkwIaicpAAAAAAAAAAAA"
+ },
+ "Mother: I thought the apartment was too small for a boat.": {
+  "file": "mother-cdb87a7c4.mp3",
+  "duration": 2.346,
+  "mouth": "AAAAZl0nyXcLzWQV71QD5U8CHQkEeyUiw4kCvIcExVgBCwQAv0IB8VMC8VQBXCAARBsDfE0d0XYFvkARjjIA5VEA2k4FhjEBljcA2UwARAg4MAA8AAAAMwBAJQA48lQB8VQBTQdHRgBZPQBN8VQA7VsA2XEBxnABzG4BzIEBm00CGAAmIQYh51ID7lIBpTkAXyIE8FYA6lUBuUUAljgAcCgAAAAAGgURFwAdAAAAAAAA"
+ },
+ "Toto: It only needed a little more light.": {
+  "file": "toto-acfd09f66.mp3",
+  "duration": 1.439,
+  "mouth": "AAAAcycCRxMQrVQB7VoA8VYA8VUB8lQB8lQA8lQA8VQB6VABxUII8FMCqjoEgi0BjTEBpTwAz0oByksBy0oAzkkAzkwAvW8AsGQGpj4Bs0QAlaYCg20TiCgTZSICIw0CIAAoFAAZDQQFAAAA"
+ },
+ "Father: And a captain who knew the way home.": {
+  "file": "father-67bf65f5a.mp3",
+  "duration": 2.154,
+  "mouth": "AAAAbSUC6k0L61YE71QD71IEeicLAAAALQAxQQQyylIV2W8Du5YBuE0CAAAAAAAAVw045E8CyUcBqjsZViUTdjkN1UsBzkkC4E8C51EC40oM8VQB8VQAzEYCOgoky0UDzEQHxEUAozkA8FYA31MD71MD8FID7VICzkUHTTcHOC4RvlID8VUB8lQB8VQBu0EAgSwBUx0AHwsCEQYCAAAAAAAA"
+ },
+ "Joel: And someone to sail with.": {
+  "file": "joel-77cf77242.mp3",
+  "duration": 1.367,
+  "mouth": "AAAAoFYN6lgE8VYASxMdHAAiKAQnz3sD7FsA8lUA8VUA3G8AyIID71UB61QAoTkAFAYHEwAZ408AUw4vFwAdGAAfEwAZ61ID5U8F4FMDvmEAvUwAgS0Ar0YAtEACnjcDdSgCAAAAAAAA"
+ },
+ "Toto: Remember our courtyard? I could run all day and never touch a wall.": {
+  "file": "toto-ea96d868b.mp3",
+  "duration": 2.899,
+  "mouth": "AAAArTwA8lQA8lQA7lgB8VYA71gA6F4C5WEC5l0EUx0CODcCWE0E8VYA8VUBfioEMAA/8VMC7lUD8FIEqjsBdiwEXmsRmHgb4VkK1UkDIgYZoywk51ABoTgA8VUA61cE8FQCz18CuHoB1G8B0FIBbCYAbRkw7FAF20kJxkMGwUEEoDcCfCsBPhIIZiMIvkQE20wA5VAA20oLv0AUdCcJ10kFlzMFLgE4LwE5r18VpDkUKAMjJQAxZSAHizEAqTwAx1AAqGYBo1gAbkAAYjUAPyQFAAAAAAAAAAAA"
+ },
+ "Joel: Come see what I saved from the garden.": {
+  "file": "joel-e356410eb.mp3",
+  "duration": 1.956,
+  "mouth": "AAAAFwATUB05v44C6V4A8lQALwMzHgAmGAAe6VEB8lQB8lQBzUgA0k4A6V8AiTAEAAAAbH4FoqgDrogK3VsG5VABaRseFgAcGQAfPwc18VQB8VMC8VMBzEcATRsAAAAAAAAAo0QB8lQA8lQA3k0AYiIAt0ID0nsBynECvUELWB8AhS8AeysAhy8Bgy4AORcBAAAA"
+ },
+ "Joel: Put it to your ear. Our old house is still in there.": {
+  "file": "joel-4aa682424.mp3",
+  "duration": 2.697,
+  "mouth": "AAAALRYBKzQC4mcB1FAB8VQB8VQBWR8AAAAAIAEmHgAm7VMA8lUA8VUBzEYD71YB6V0Ctj4EQBYBuD4E2UsC1UoCuEMHmE0JpEMCqTwAijEAPhkCAAAAAAAAAAAAmKUG224C23ABQB4ArUQA3G8A8lUA52IAlDQAVSUUXCs1sJcK42IBy0gAGwAhFwAdUx0BsT4AIQEoGgEgDwAVSQ4u8VQBzE0AvUUA4U8B8VQA8lQA3k0AxEQCoDkHhjAKfisNizIDciUIAAAAAAAA"
+ },
+ "Father: A boat? Where would we put the sea? We are off to the cinema.": {
+  "file": "father-5c3ef4c23.mp3",
+  "duration": 3.742,
+  "mouth": "AAAAcSYDzEcDw0UAmzYC7VkB5WMB61wA8lQA8lQAljYAGgwACw0BAAAAAAAAAAAAAAAAcigCuEAA7FkB6FkG3moB71cA7VMA8lUAjzoBukMA1UgGsj4CQBgBOyUXwlQC8FYBXCAAAAAAYCYUx0MHjh8sMgBCNQBILwBBJQA0z0gB0kYHxkMFli8NXhoPPBIIFQARAAAAAAAAAAAAAAAAAAAAYCICy0cA7lEF8FID8VUB61oD6l4AkEAAAAAA5lEA7lgA52EB13QB31cCJQA1FwAeAAAAHwAprjwDmDUApjkEz0cDeBkvLgBBKgA5JAA1rDgP8lQB7FgD6FkG61gCwUUClDYGiTsBZjQBVCYBNxoDIBADAAAAAAAA"
+ },
+ "Toto: This switch is warm. Listen, Joel. It sounds like rain.": {
+  "file": "toto-f7a34ac43.mp3",
+  "duration": 2.499,
+  "mouth": "AAAAqTsA6FEBJAAtIAApoTcJ8lUA8VQBHwAm6k8G8VQBoDUJpzoAzUgA8lUA3W0AtZwCmYAImU0CnjgAdSwBNBQPGA0BBQMBAAAAgS0A8VQATAw0JAAu8VMB8lQA20wAJQAw71MD71cA6l4A7FsA610A0VkAlEYBmjUDQBQKHgAmtEoOrXIPyF8Bz0kAURYXv0sBuT8JVx4ALSYEuEcCpyU1pzMdlDAPhi0GfisCcigATx0BAAAAAAAAAAAA"
+ },
+ "Joel: It spilled! Quick, turn it up. I want to see where it goes.": {
+  "file": "joel-933cb0cb5.mp3",
+  "duration": 3.006,
+  "mouth": "AAAA0kgC8VQBjjIBIAEmKQA0IgAqDgQDw0QB8VQB61wA7VoAzUgAxkUBGw4BHh0A3FMA8VQB2UsDGQkAGQgGAAAAGgAm3FgE6FUI8lQA8VUBw0QA02wLn4wFk20BZyUAAAAAWiEBdjECLBcEAAAAAAAAIiEBk7EJrpcKrZkK5WAC8lQA200AqTwB5WUAnboB3VIBNBwFwEMBMAQwHQAlGAAf4EsF6k8EtEEAv0YA8FQC7lMF3k4HlzQFAAAAEwAh8FUB71gAyFEArEMAmzcAjjEAOQ4WEAAUDwATBwAIAAAAAAAA"
+ },
+ "Toto: The chairs are lifting off the floor.": {
+  "file": "toto-1cd2e7099.mp3",
+  "duration": 1.408,
+  "mouth": "AAAAtj8A1koAIQAoQQBp8VQB71UC71UD2EkI7FIE8VUA8lUA8VUBxEMDHgcQeR4r8FMC5FIBqqUEjYMBKAwQrjwCqjoDFQIWFgQUyEcA414A1mAAumIBnFYMkTEQdiUQSh8RIRICFwkEAAAA"
+ },
+ "Joel: A pocketful of sunset.": {
+  "file": "joel-c1dd2cb95.mp3",
+  "duration": 1.399,
+  "mouth": "AAAAxkMD6FAAGAgAak0Ls50ClMUB0lcDAAAA5lAB1EkCAAAAAAAAfjEH4GoA6l4A71gAy0oA41MAojkAHgIhHQAlGQAf6lkD7VkB8lQA408AHAMaEgAXw0YFqlAImk0HmjYDORQAAAAA"
+ },
+ "Toto: Look. We can give the room its floor back.": {
+  "file": "toto-b6e135ad4.mp3",
+  "duration": 1.552,
+  "mouth": "AAAAkjMA8VUA71cBNhMAXzsA8lUA8lQAnjUFWQs/8lQA5VAA8FMC6FEByUUB8VMC00oA71MC6FEC6VEB3E0CXBkcLwA7FQAaOQsmzU8B6V8A5WIBq0AAtUIIpJsPe5YTanYXVUcJKhQOHAkOAAAAAAAAFAoB"
+ },
+ "Joel: The atlas! There by the settee.": {
+  "file": "joel-d9e97ec0a.mp3",
+  "duration": 1.594,
+  "mouth": "AAAAykYB8FIEfCsAiW4Wl6UWuY8IelgAWycA1FoA7lgB0UkAGAEdGgEgEQAVPRUA3U4B8VQB7lMF6l4AljYA0HYF71QCqjsA8VQAWBIqGwAiqTsF51ECVx4AEgYGEAAVvEEBxkQBqToCnzUEoDcCjjIBNhkBAAAA"
+ },
+ "Toto: Someone drew a boat in the margin.": {
+  "file": "toto-149690bc4.mp3",
+  "duration": 1.318,
+  "mouth": "AAAAFgAcJwAx7FoB8VYA7FwA8lQAaBsfsDcS8lQB8lQBu0EAcigO7lgB8FcA51UAiS8Btj8A0kkAyEUB0EoAopoBp5oDqTgynTUEGgAvljQCizYFgC4AbygBSB0GAAAADgUB"
+ },
+ "Joel: That drawing looks just like the hull under our sheets.": {
+  "file": "joel-fab41f617.mp3",
+  "duration": 2.413,
+  "mouth": "AAAA41IBvY8EulQHRhkAayYAFwAYz0sB228AracAyoIC8FYA8lQA8FcA8VYA7lgAxUgAAAAAFQEXFgAcAAAAAAAA8FMC8FQBIwErGAUQ5GEB71QDhS4AAAAAJg0D4U4Bv0IBMigXERIGhVwDvJUB228A4F8A11EAiDsAeE8B5lcC8VQAuz8H108Ds1MHtUELgiwEDQAqDgAekTEDsTwDkjAFVB0AAAAADQAQEQAWCQAMAAAAAAAA"
+ },
+ "Toto: Watch the bow. We\u2019re going round the settee.": {
+  "file": "toto-084d1198d.mp3",
+  "duration": 1.68,
+  "mouth": "AAAAnzgAwo4ApqwDiTAcJgAwHQAl8lQAwEMA7VgB71cB7lgB7VoB7lkA71gAskQA1EwAmTQFxUsB7lgB4U4G2UwA1UwEp2IcyWAG4E4A2UsAqTkEJQAwKQEz1EgHqzsFNhMAIAAoTQoxvUECmjUCfiwBYiEDKA8MDAgBBAIAAAAA"
+ },
+ "Joel: Port side! There\u2019s a brass ring in the water.": {
+  "file": "joel-84d183bee.mp3",
+  "duration": 2.201,
+  "mouth": "AAAAEwoBlTkByoUA4WEBbCYAFAIRJAAuIAAp52ABspUErXUGwGoE3U4D1koBZyUAEAYAAAAAu0MD8VQB8FQC8VQB10sBLQUoJQYaAAAAAAAANhgD42UBwoUHs4AIn3wMkk8JGAAeGQAfAAAAsUMA8VQC8lQA8lQA8lQA8lQA8lQA1UoAljQA1U4Ax2gApXoBikMEfy8DfCoKbSQKdSgJPRIWAAAAAAAA"
+ },
+ "Toto: The missing oarlock. She\u2019ll row straight now.": {
+  "file": "toto-aae95309b.mp3",
+  "duration": 1.615,
+  "mouth": "AAAAmjUA51AA8lQA8FQBLQA54EwH8lQA2UwAkzkA71gA71gA8VUA8FYA03gBq6YCj1YMIAoJFwAlGQAi20wAwkQA4VAA8FUBu0AEIgAqGQAgHwA57VAGzEMJljQBmzYAk1EVbVEmYVwOY1AAXjgAOicDEA0BEwgBAAAA"
+ },
+ "Joel: There\u2019s a loose panel behind the dresser.": {
+  "file": "joel-1bfde71c0.mp3",
+  "duration": 2.021,
+  "mouth": "AAAA2EsB8FMC7lQE7lIDIwErcigA408C8lQB6VIA1U4A2E4A8lUA8lQA7FIBJAAuHAEgAAAAMRMBEggN11kE0m8F3mUF8FcA2XMA2WIAiTAAKA4Ay3wBW14HGhgIjGMG02cO71YC8lQA1UoA300ApTkABwAJqz0B6FsFkm8FIQcdFwAeKQYhmDYCeikLciYJXR4MAAAAAAAA"
+ },
+ "Joel: I fit! There\u2019s something golden in here.": {
+  "file": "joel-822452e2c.mp3",
+  "duration": 1.944,
+  "mouth": "AAAAbZIHpZ0P6V0C2UwBEAARBwAOAAAApzsF8VUB71YBijABAAAAAAAAAAAAAAAAIA4B8FUB71QDvkEFIgAsIwAt1XcB3VIAZSQAvEMB8VQB8lUAy0cAOD4B4mcA71gA2WUAeSoA1ksB7VMA8VQA1EsB2EsAmDQDMxEIsD0Brz0CijEFciUZgTEGbyoEFAsHAAAA"
+ },
+ "Toto: The light shines right through it.": {
+  "file": "toto-83dbab6e9.mp3",
+  "duration": 1.173,
+  "mouth": "AAAAmjUA8lQA8VUA6l0B7lcBzEcBJQAvJgA1w4UFznsD71cB2kwAXhocyEkA5lgH0kcGlTQBJAwEGAUPrDwC00oB1EwAvUkBnDUIiTEEVB4BBwICAAAAAAAA"
+ },
+ "Joel: North points to the long window.": {
+  "file": "joel-c365fb1d4.mp3",
+  "duration": 1.644,
+  "mouth": "AAAAukEA8lUA71YC1nYA4GgB5FEBCwMCAAAAAAAACQQCr0EAyIcA61ME1EsAHgAmHgAmGQAfsj4BmDMF8VMCukEB00sAzn4BuJkBuZgB3lsB7lMAzkgAuEIA6VEC8lQA3k0AgSgTpjwLeTkKfjMBeC8AbzMAOSACAAAAAAAA"
+ },
+ "Toto: The star is east, over the kitchen.": {
+  "file": "toto-d3bfe9097.mp3",
+  "duration": 1.441,
+  "mouth": "AAAAtD8A8FMALgA6IgAr2ksQy4MArqUB3G4B71UD71MCsDsG8lQB8lQBSgwxGgAfpDoB6FcA4FsAyUwB20wB1EkBljQBMQ8Zuj4Q8FMDijAAGwAnqzsFrj0KkTYOjTIBfi0BUSAEAAAAAAAAAAAA"
+ },
+ "Joel: The two little stars line up with our old room.": {
+  "file": "joel-fa523b8d4.mp3",
+  "duration": 2.32,
+  "mouth": "AAAA1EkB7lEEAAAAJQEtHgAq8lQA8lQA71MA8lQA7VYD5VwB4VgBIwAsJAAtCwAO51oF2HICxYgC1WoG4FEJ4E4EtD0DGwAhEwAZAAAAmDYA41AAv48C0moM6VIK8VUA2mILu3wFNCIAAAAAljoB3U0BAAAA5lwD3WUHskwBejMA7VkA5VIA5FQApzoAUxwEdCkAyUkB1koEtUICkDQBdywAhi8BfiwAOxYCAAAAAAAA"
+ },
+ "Toto: The whole city is shining on our ceiling.": {
+  "file": "toto-23f82fbea.mp3",
+  "duration": 1.662,
+  "mouth": "AAAApjoA8lQB2FkC6GAA6GAA61wAKQEvJwAy8lQA8lUA8lQB8lQB300BuUABrzwCHgAqGwApYxI4ynMO02EP8FQC8VQC2EwA0VQBqokDvmoEq2oRnSwjGwAjHAAjnzYF4U4BzEgDm04Ajj4EfjIEeCsAYiQAIxABAAAAAAAA"
+ },
+ "Joel: Steady now. The star is at the window.": {
+  "file": "joel-14ceba457.mp3",
+  "duration": 1.946,
+  "mouth": "AAAABwAKGAAeAAAA71UC7lUC6lEC8lQB8lQA8VUAsZQLomMhoXQIqYMBonMAfEAAAAAAAAAAAAAA2EsBjCcaHQAlHwAoAAAA61gEzYABvJUB1W8G1EoWjS8Ey0YBPwwjvUICljQBAAAAuUABrTwAqDwA8VUB8lQA5U8AiiwQoT4FhTYCgDMAejQBbyoAFg4AAAAA"
+ },
+ "Toto: For the memory box.": {
+  "file": "toto-63232aef8.mp3",
+  "duration": 0.97,
+  "mouth": "AAAApjoBwEMA8lQB8lQA8lQA61QF71UC71YA8FYB6U8Fz0cCdCkAw1IBrY8BjKcBdH4BaTIHJQ4BGAAdGwAjFwAdBgAIAAAAAAAA"
+ },
+ "Joel: The water can go. I remember every wave.": {
+  "file": "joel-137e1e40d.mp3",
+  "duration": 2.751,
+  "mouth": "AAAAAAAA7lID4UcS7VUAqDsBkjQA6l4AqK0Ay4IBzWcC2E8D5kwSrzoIAAAAEAEP3FAD8lQA8lQAdycG6VIC4VcDw1cBslIApUcAoT4AmDkAPyMDAAAAAAAAAAAAaI8IipMGmosJno0E51EByEYAfiwA8VYA5WQA8FYB71cAvJEC8FcA71YAx1kB6V4BykcJPRUAAAAApFQE6VsDfi4BKQUhwEMD0kkBqTsAbCYA0U8Ax0UCsj0CljIEgSwCeCkBUBwBAAAAAAAAAAAAAAAA"
+ },
+ "Mother: Tell us everything. Start with the click.": {
+  "file": "mother-140597287.mp3",
+  "duration": 2.151,
+  "mouth": "AAAAJgUiJQUnqlcxyoEC7lgA8FcA6l4B0EYLRwFXmDQBazgRuY4I61gDpEUP6lsC8VMC51ADThUVDwIMykcCtkICtkACsT8AtUEAqD8DQSIIAAAAAAAAAAAAAAAAKAAyNgBFPABb6GAB2WoH0m8BwkkA6VEBBQIA8VMB0UcEEwERLycFZ0sH7lgB5lUFpjsFUBsEAAAADAAOFQMQAAAAAAAA"
+ },
+ "Joel: Tomorrow, let\u2019s sail a little farther.": {
+  "file": "joel-4f7dc1efb.mp3",
+  "duration": 1.859,
+  "mouth": "AAAAHgIgmCwj8VUA7lgBzn4BmrwC2HEC7FsB4WQE2GkB110AtUoAaSYAAAAAWyAA4VAA71QDojkBDgEOIgArIgArHAAj8VMC71IE71UC21MA5FABzUcAnzcA6FIBvkYC1FQAOxQLAAAAAAAA0nMBxXYCw0cEgS0BkzMBkjEHdCQLdSgCVR4IAAAAAAAA"
+ },
+ "Joel: All aboard.": {
+  "file": "joel-16628a69d.mp3",
+  "duration": 0.819,
+  "mouth": "AAAAQDwOrpwGupUCxYkB4lEA304A8VUAwkUAQhcB5FcA7FsA7VoA7lkAxkMRzEUFkTIATxgRhC4FDQALAAAA"
+ },
+ "Toto: Back on dry land.": {
+  "file": "toto-e27d2d1ee.mp3",
+  "duration": 0.993,
+  "mouth": "AAAAvEIAp6ADt2APPhcF51wE8VUA5VAAPQQ78VUA42QB8FUB8VUA31AAyEcIuUANp0EFmzsDkTIAVx4GFgAcCAAKEgcCGQkHAAAA"
+ },
+ "Joel: We should add a picture of our boat.": {
+  "file": "joel-86347fdb2.mp3",
+  "duration": 1.735,
+  "mouth": "AAAAhzAB8VYA71IESwRKIwAu61AF8lQA3U8CpzsAXEkLpp8NuIUJtIsLw4MI3VAB8lQB8lQBZiMAAAAAQB0E3EwB5U8BAAAAEwAdFgAew0MF61kD6VwCpD0AtFsA2WgCz1UBhC4AqEAA6V8A5VcAx0wAnzoARhgAAAAACwAOAAAAAAAA"
+ },
+ "Toto: The cups rattle when the tide comes in.": {
+  "file": "toto-480b7cc3b.mp3",
+  "duration": 1.631,
+  "mouth": "AAAAoTgAfiwBShYW5FEO6GAAr0UAKQAzJQAv6FMA8FYBtJoEyH4H7lkA7lkA7lkA3lQA7FQA8lQA5E8BbyYCLQE3vWgVtH4N61AGqjsBHAoBTxoLx1oL3WQB7FMAwUMBLQIxyUUBpDYLlDQEgy4AaCQAKBADAAAAAAAA"
+ },
+ "Joel: Madrid looks different from up here.": {
+  "file": "joel-7917924ba.mp3",
+  "duration": 1.753,
+  "mouth": "AAAAu0EA8FYB8FQC00oAJAAvlzAP3lAA8FQC8VUA0kkApzoG11IA7VkAsEAAKB4GHwAmFQAbAAAA7lID71QDEAAUl0sC1msJu0IARxkBDQEPynoB8VUAzn8Ar5wCdzgAAAAAHQIVEQIOx0QCx0UBsj4CmDcHlDYImDcDeS8CGxYCAAAA"
+ },
+ "Joel: A good hiding place for our treasures.": {
+  "file": "joel-73050b596.mp3",
+  "duration": 1.839,
+  "mouth": "AAAAkDIBlTQAKA4C8VQB8FYA8lUA8VUB2U4AYGgTHRwOhXsFuZQF6loD0EoB71MD8VYA7VQALxAAIQ4E1FIA8FQC4E4BsD0BGgEgFwAdAAAAm08AzncBxYkB1mIDgC0AAAAAIQUU6FwE2E8DZBwTjTADpjoCkzICjTEBWB0HEgAWEgAXAAAAAAAA"
+ }
+}

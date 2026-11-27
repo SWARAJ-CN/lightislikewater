@@ -1,0 +1,126 @@
+import { chapters } from './chapters.js';
+export const bindings = {
+  forward: 'KeyW',
+  back: 'KeyS',
+  left: 'KeyA',
+  right: 'KeyD',
+  interact: 'KeyE',
+  jump: 'Space',
+  run: 'ShiftLeft',
+  swap: 'KeyQ',
+  board: 'KeyB'
+};
+export const defaults = {
+  volume: .55,
+  muted: false,
+  quality: 'Auto',
+  scale: 1,
+  sensitivity: 1,
+  language: 'English',
+  voiceLanguage: 'ml',
+  keys: {
+    ...bindings
+  }
+};
+export function fresh(level = 0) {
+  return {
+    level,
+    step: 0,
+    started: false,
+    openingSeen: false,
+    completed: [],
+    treasures: [],
+    achievements: [],
+    light: level < 2 ? 0 : level === 7 ? 4 : 2,
+    brother: 'Toto',
+    sailing: false,
+    free: false,
+    pos: [0, 3.5],
+    updated: 0
+  };
+}
+export const bound = (n, min, max, fallback) => Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+export function cleanSave(input = {}) {
+  const s = input || {},
+    completed = [];
+  for (let i = 0; i < 8 && Array.isArray(s.completed) && s.completed.includes(i); i++) completed.push(i);
+  const level = Math.floor(bound(s.level, 0, Math.min(7, completed.length), 0)),
+    base = fresh(level);
+  const list = Array.isArray(s.treasures) ? s.treasures : [];
+  const treasures = chapters.filter((c, i) => i <= completed.length && list.includes(c.treasure)).map(c => c.treasure);
+  return {
+    ...base,
+    level,
+    completed,
+    treasures,
+    achievements: [...(completed.includes(1) ? ['Light keeper'] : []), ...(completed.includes(3) ? ['First mate'] : []), ...(completed.includes(7) ? ['Keeper of memories'] : [])],
+    step: Math.floor(bound(s.step, 0, chapters[level].tasks.length - 1, 0)),
+    started: s.started === true,
+    openingSeen: typeof s.openingSeen === "boolean" ? s.openingSeen : s.started === true || completed.length > 0,
+    light: Math.floor(bound(s.light, 0, 4, base.light)),
+    brother: s.brother === 'Joel' ? 'Joel' : 'Toto',
+    sailing: level >= 3 && s.sailing === true,
+    free: completed.length === 8 && s.free === true,
+    pos: [bound(s.pos?.[0], -8.2, 8.2, 0), bound(s.pos?.[1], -4.8, 4.8, 3.5)],
+    updated: bound(s.updated, 0, Date.now(), 0)
+  };
+}
+export function cleanSettings(raw = {}) {
+  const s = raw || {},
+    keys = {
+      ...bindings
+    },
+    vals = Object.keys(bindings).map(k => s.keys?.[k]);
+  if (vals.every(v => /^(Key[A-Z]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right)|Digit[0-9])$/.test(v)) && new Set(vals).size === vals.length) Object.keys(keys).forEach((k, i) => keys[k] = vals[i]);
+  return {
+    keys,
+    quality: ['Low', 'High', 'Auto'].includes(s.quality) ? s.quality : 'Auto',
+    volume: bound(s.volume, 0, 1, .55),
+    scale: bound(s.scale, .5, 1.5, 1),
+    sensitivity: bound(s.sensitivity, .4, 2, 1),
+    language: ['Español','മലയാളം'].includes(s.language) ? s.language : 'English',
+    voiceLanguage: s.voiceLanguage === 'en' ? 'en' : 'ml',
+    muted: s.muted === true
+  };
+}
+export function advance(save) {
+  const chapter = chapters[save.level],
+    task = chapter.tasks[save.step];
+  const treasures = task.collect ? [...new Set([...save.treasures, chapter.treasure])] : save.treasures;
+  const next = {
+    ...save,
+    treasures,
+    sailing: task.board || save.sailing,
+    light: task.light ?? save.light,
+    updated: Date.now()
+  };
+  if (save.step + 1 < chapter.tasks.length) return {
+    ...next,
+    step: save.step + 1
+  };
+  const completed = [...new Set([...save.completed, save.level])].sort((a, b) => a - b);
+  return cleanSave({
+    ...next,
+    ...fresh(Math.min(7, save.level + 1)),
+    openingSeen: next.openingSeen,
+    started: true,
+    completed,
+    treasures,
+    free: save.level === 7,
+    updated: Date.now()
+  });
+}
+export function mergeSave(a, b) {
+  a = cleanSave(a);
+  b = cleanSave(b);
+  // Watching the startup movie can write a fresh guest profile before login.
+  // Preserve a real Chapter I checkpoint even if the guest movie finished later.
+  let winner=a.updated>b.updated ? a : b;
+  if(a.completed.length!==b.completed.length) winner=a.completed.length>b.completed.length ? a : b;
+  else if(a.started!==b.started) winner=a.started ? a : b;
+  return cleanSave({
+    ...winner,
+    openingSeen: a.openingSeen || b.openingSeen,
+    treasures: [...new Set([...a.treasures, ...b.treasures])]
+  });
+}

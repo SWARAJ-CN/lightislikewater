@@ -1,0 +1,31 @@
+{
+  "name": "@light/client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node ../scripts/build-worker.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "cannon-es": "^0.20.0",
+    "framer-motion": "13.4.5",
+    "gsap": "3.15.0",
+    "lucide-react": "1.49.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "0.186.1",
+    "zustand": "5.0.16"
+  },
+  "devDependencies": {
+    "postcss": "8.5.33",
+    "tailwindcss": "3.4.19",
+    "vite": "8.3.5"
+  },
+  "optionalDependencies": {
+    "howler": "2.2.4",
+    "react-router-dom": "7.13.1"
+  }
+}
