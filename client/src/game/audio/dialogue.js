@@ -1,5 +1,4 @@
-import mlBank from './voice-bank-ml.json' with {type:'json'};
-import bank from './voice-bank.json' with {type:'json'};
+import {voiceBanks} from './voiceBanks.js';
 import {asset} from '../../services/assets.js';
 import {useGame} from '../../store/game.js';
 
@@ -46,13 +45,14 @@ export function stopVoice() {
   stopSource(track);
   track.gain?.disconnect();
   if(track.audio) {
+    track.audio.onended=null;
     track.audio.pause();
     track.audio.removeAttribute('src');
     track.audio.load();
   }
 }
 
-// Equalize perceived levels of the two casts before applying the user's master
+// Equalize perceived levels of the casts before applying the user's master
 // volume. Roll off only the loudest peaks so accented syllables retain headroom.
 function balanceSpeech(buffer) {
   const pcm=buffer.getChannelData(0);
@@ -78,6 +78,12 @@ function useMedia(track) {
   track.buffer=null;
   if(typeof Audio==='undefined') {track.failed=true;return;}
   track.audio=media ??= new Audio();
+  track.audio.onended=()=>{
+    if(current===track && track.audio.ended) {
+      track.ended=true;
+      track.onPlaybackEnd?.();
+    }
+  };
   track.audio.src=track.url;
   track.audio.load();
   if(track.time>0) track.audio.currentTime=Math.min(track.time,track.duration);
@@ -117,7 +123,7 @@ function playClip(speaker,clip,path) {
 }
 
 export function playVoice(line,performanceClip) {
-  const clip=performanceClip ?? (useGame.getState().settings.voiceLanguage==='en'?bank:mlBank)[line];
+  const clip=performanceClip ?? voiceBanks[useGame.getState().settings.voiceLanguage]?.[line];
   return clip?playClip(line.split(': ')[0],clip,'/voices/'+clip.file):null;
 }
 export function playStudioSignature() {
@@ -128,7 +134,7 @@ function syncVoice() {
   const track=current;
   if(!track) return;
   const {settings,modal,playing,openingPaused}=useGame.getState();
-  const paused=Boolean(document.hidden || !playing || (modal && (!['sequence','cinematic','complete','opening'].includes(modal) || modal==='opening' && openingPaused)));
+  const paused=Boolean(document.hidden || !playing || (modal && (!['sequence','departure','cinematic','complete','opening'].includes(modal) || modal==='opening' && openingPaused)));
   const level=settings.muted?0:settings.volume;
   if(track.paused!==paused) {voiceTime(track);track.last=performance.now();track.paused=paused;}
   if(track.gain) track.gain.gain.value=level;
@@ -145,6 +151,7 @@ function syncVoice() {
       if(track.source!==source) return;
       track.source=null;track.ended=true;track.last=performance.now();
       track.time=Math.max(track.time,track.buffer.duration);
+      track.onPlaybackEnd?.();
     };
     source.start(0,Math.min(track.time,track.buffer.duration));
     return;
@@ -199,18 +206,100 @@ export function expressionAt(role,out) {
   return true;
 }
 
+// A working transport supplies its own end event. A silent recording follows its
+// authored duration; a text-only hint gets a short reading interval.
+function watchGameplayText(text, track, finish) {
+  let timer, lastTick = null, cancelled = false;
+  let remaining = Math.min(5500, Math.max(2400, 900 + text.split(/\s+/).length * 310));
+
+  function update() {
+    if (cancelled) return;
+    clearTimeout(timer);
+    const now = performance.now();
+    if (lastTick !== null) remaining -= now - lastTick;
+    lastTick = null;
+    const {playing, modal} = useGame.getState();
+    if (!playing || document.hidden || (modal && modal !== 'complete')) return;
+
+    if (track) {
+      if (current !== track) {
+        finish();
+        return;
+      }
+      const elapsed = voiceTime(track);
+      const silent = track.failed || track.blocked || track.audio?.error;
+      if (track.ended || (silent && elapsed >= track.duration)) {
+        finish();
+        return;
+      }
+      // Advance the fallback clock even when the speaking character is off camera.
+      timer = setTimeout(update, 200);
+    } else if (remaining <= 0) {
+      finish();
+    } else {
+      lastTick = now;
+      timer = setTimeout(update, remaining);
+    }
+  }
+
+  if (track) track.onPlaybackEnd = update;
+  return {
+    update,
+    cancel() {
+      cancelled = true;
+      clearTimeout(timer);
+      if (track) {
+        track.onPlaybackEnd = null;
+        if (current === track) stopVoice();
+      }
+    }
+  };
+}
+
 export function connectDialogue() {
-  const unsub=useGame.subscribe((s,p)=>{
-    if(!s.playing) {stopVoice();return;}
-    if(s.line!==p.line && bank[s.line] && (!s.modal || s.modal==='complete')) playVoice(s.line);
-    if(s.modal!==p.modal || s.settings!==p.settings || s.openingPaused!==p.openingPaused) syncVoice();
+  const watchers = {line: null, hint: null};
+
+  function replace(field, text) {
+    watchers[field]?.cancel();
+    watchers[field] = null;
+    if (!text) return;
+    const track = field === 'line' ? playVoice(text) : null;
+    const watcher = watchGameplayText(text, track, () => {
+      if (watchers[field] === watcher && useGame.getState()[field] === text) {
+        useGame.setState({[field]: ''});
+      }
+    });
+    watchers[field] = watcher;
+    watcher.update();
+  }
+
+  function syncPlayback() {
+    syncVoice();
+    watchers.line?.update();
+    watchers.hint?.update();
+  }
+
+  const unsub = useGame.subscribe((s, p) => {
+    const newScene = s.modal !== p.modal && (p.modal === 'complete' ||
+      ['intro', 'sequence', 'departure', 'cinematic', 'ending', 'opening'].includes(s.modal));
+    if (!s.playing || s.runId !== p.runId || newScene) {
+      replace('line', '');
+      replace('hint', '');
+      if (!s.playing) stopVoice();
+      if (s.line || s.hint) useGame.setState({line: '', hint: ''});
+      return;
+    }
+    if (s.line !== p.line || (s.line && s.settings.voiceLanguage!==p.settings.voiceLanguage)) replace('line', s.line);
+    if (s.hint !== p.hint) replace('hint', s.hint);
+    if (s.modal !== p.modal || s.settings !== p.settings || s.openingPaused !== p.openingPaused) syncPlayback();
   });
-  document.addEventListener('visibilitychange',syncVoice);
+  document.addEventListener('visibilitychange',syncPlayback);
   document.addEventListener('click',resumeOutput,true);
   document.addEventListener('keydown',resumeOutput,true);
   return ()=>{
-    unsub();document.removeEventListener('visibilitychange',syncVoice);
+    unsub();document.removeEventListener('visibilitychange',syncPlayback);
     document.removeEventListener('click',resumeOutput,true);document.removeEventListener('keydown',resumeOutput,true);
+    replace('line','');replace('hint','');
     stopVoice();
   };
 }

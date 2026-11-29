@@ -136,15 +136,24 @@ test('authorization, bcrypt, registration, login and player REST round-trip with
     progress: checkpoint,
     settings: {
       ...defaults,
+      hud: {...defaults.hud, handedness: 'left', scale: 1.15,
+        positions: {...defaults.hud.positions, tools: {x: .33, y: .72}}},
       volume: .2,
-      voiceLanguage: 'en'
+      fps: 30,
+      language: 'हिन्दी',
+      voiceLanguage: 'fr'
     }
   }, token);
   assert.equal(put.status, 200);
   const data = (await http('GET', '/api/player', null, token)).data;
   assert.equal(data.progress.level, 2);
   assert.equal(data.settings.volume, .2);
-  assert.equal(data.settings.voiceLanguage, 'en');
+  assert.equal(data.settings.fps, 30);
+  assert.equal(data.settings.hud.handedness, 'left');
+  assert.equal(data.settings.hud.scale, 1.15);
+  assert.deepEqual(data.settings.hud.positions.tools, {x: .33, y: .72});
+  assert.equal(data.settings.language, 'हिन्दी');
+  assert.equal(data.settings.voiceLanguage, 'fr');
   assert.deepEqual(data.progress.achievements, ['Light keeper']);
   const other = (await http('POST', '/api/auth/register', {
     ...form,

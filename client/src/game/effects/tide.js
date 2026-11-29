@@ -1,11 +1,32 @@
 import * as T from 'three';
 import {hullProfileSamples} from '../mechanics/hull.js';
 import { MeshBasicNodeMaterial } from 'three/webgpu';
-import {positionWorld,uniformArray,vec4,step, positionLocal, uniform, sin, cos, vec3, float, mix, abs, pow, clamp, length, vec2, smoothstep, exp } from 'three/tsl';
+import {positionWorld,uniformArray,vec4,step, positionLocal, uniform, sin, cos, vec3, float, mix, abs, pow, clamp, length, vec2, smoothstep, exp, Fn, If, Loop, Break, bool} from 'three/tsl';
+
+function outsideStorage(boxes) {
+  if (!boxes.length) return null;
+  // The uniform arrays reference the same bounds the drawer animation updates.
+  // Width and height stay fixed as the trays move towards the kitchen aisle.
+  const low=uniformArray(boxes.map(box=>box.min));
+  const high=uniformArray(boxes.map(box=>box.max));
+  const minX=Math.min(...boxes.map(box=>box.min.x));
+  const maxY=Math.max(...boxes.map(box=>box.max.y));
+  return Fn(()=>{
+    const wet=bool(true).toVar('outsideStorage');
+    If(positionWorld.x.greaterThanEqual(minX).and(positionWorld.y.lessThanEqual(maxY)),()=>{
+      Loop(boxes.length,({i})=>{
+        const above=positionWorld.greaterThanEqual(low.element(i)).all();
+        const below=positionWorld.lessThanEqual(high.element(i)).all();
+        If(above.and(below),()=>{wet.assign(false); Break();});
+      });
+    });
+    return wet;
+  })();
+}
 
 // Each room has its own reservoir. Doorway exchange delays the flood and the
 // advancing wet edge follows the room's floor bounds. TSL emits WGSL or GLSL.
-export function makeTide() {
+export function makeTide(dryStorage=[]) {
   const surface = new T.Group(),
     time = uniform(0),
     wake = uniform(new T.Vector2()),
@@ -20,6 +41,7 @@ export function makeTide() {
     .add(clamp(local.y.sub(.20).div(hull.g.sub(.20).max(.04)),0,1).mul(.14));
   const dry=step(abs(local.x),hull.r.mul(breadth).add(.004))
     .mul(step(-1.25,local.z)).mul(step(local.z,1.36)).mul(step(local.y,hull.g)).mul(boatVisible);
+  const kitchenMask=outsideStorage(dryStorage);
   const rooms = [[-6.38, 5.06], [0, 7.56], [6.38, 5.06]].map(([cx, width], index) => {
     const reach = uniform(0),
       m = new MeshBasicNodeMaterial({
@@ -41,6 +63,7 @@ export function makeTide() {
     const reflection = pow(abs(cos(x.mul(1.92).add(warp).add(wave.mul(.31)))), float(14)).mul(exp(z.add(5.2).mul(-.21)));
     m.colorNode = mix(vec3(.075, .20, .14), vec3(1.8, 1.02, .26), clamp(caustic.mul(.85).add(rings.mul(.7)).add(reflection.mul(.8)), 0, 1));
     m.opacityNode = float(.4).add(caustic.mul(.42)).mul(edge).mul(float(1).sub(dry));
+    if(index===2) m.maskNode=kitchenMask;
     m.positionNode = positionLocal.add(vec3(0, 0, wave.mul(.028)));
     const mesh = new T.Mesh(new T.PlaneGeometry(width, 10.36, index === 1 ? 38 : 26, 48), m);
     mesh.position.x = cx;
@@ -57,7 +80,9 @@ export function makeTide() {
   const ripples=new T.Group();
   const ringGeometry=new T.RingGeometry(.88,1,32);
   const contacts=Array.from({length:8},()=>{
-    const ring=new T.Mesh(ringGeometry,new T.MeshBasicMaterial({color:'#fff0b9',transparent:true,depthWrite:false}));
+    const material=new MeshBasicNodeMaterial({color:'#fff0b9',transparent:true,depthWrite:false});
+    material.maskNode=kitchenMask;
+    const ring=new T.Mesh(ringGeometry,material);
     ring.rotation.x=-Math.PI/2;ring.renderOrder=2;ring.visible=false;
     ripples.add(ring);return ring;
   });

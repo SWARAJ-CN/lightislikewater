@@ -13,7 +13,7 @@ function mask(size, opacity) {
   return texture;
 }
 
-export function dressLight(root, obstacles, windows) {
+export function dressLight(root, obstacles, windows, daylight = windows.map(()=>1)) {
   const contact=mask(64,(u,v)=>Math.exp(-2.7*((u-.5)**4+(v-.5)**4)*32)*(1-Math.max(Math.abs(2*u-1),Math.abs(2*v-1))**2));
   const sunlight=mask(128,(u,v)=>{
     const edge=T.MathUtils.smoothstep(Math.min(u,1-u,v,1-v),0,.065);
@@ -47,7 +47,16 @@ export function dressLight(root, obstacles, windows) {
   const stamp=new T.Object3D();
   stamp.rotation.x=-Math.PI/2;
   const pools=patches(windows.map(x=>[x+.61,-2.3,1.67,3.68]),light,-.68);
+  const lastDaylight=daylight.slice();
   function update() {
+    daylight.forEach((amount,i)=>{
+      if(amount===lastDaylight[i]) return;
+      stamp.position.set(windows[i]+.61,.034,-2.3);
+      stamp.scale.set(1.67*Math.max(.001,amount),3.68,1);
+      stamp.updateMatrix();pools.setMatrixAt(i,stamp.matrix);
+      pools.instanceMatrix.needsUpdate=true;
+      lastDaylight[i]=amount;
+    });
     furniture.forEach((o,i)=>{
       const fade=Math.max(0,1-o.support.position.y*1.5);
       stamp.position.set(o.x,.037,o.z);stamp.scale.set((o.w+.65)*fade,(o.d+.55)*fade,1);

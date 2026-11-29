@@ -28,14 +28,14 @@ export function FootContacts({actors, simulation}) {
   }, [contacts]);
   useFrame(() => {
     const {mesh,stamp} = contacts;
-    const level = simulation.height;
+    const level = simulation.departureView ? 0 : simulation.height;
     mesh.visible = level < .38;
     if (!mesh.visible) return;
     mesh.material.opacity = 1 - level/.38;
     let count = 0;
     for (const ref of actors) {
       const actor = ref.current;
-      if (!actor?.visible || actor.userData.clip==='Boat') continue;
+      if (!actor?.visible || actor.userData.clip==='Boat' || actor.userData.departureOpacity<.12) continue;
       let feet=contacts.feet.get(actor);
       if (!feet) {
         feet=['LeftFoot','RightFoot'].map(name=>actor.getObjectByName(name));

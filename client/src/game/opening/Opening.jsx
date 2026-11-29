@@ -5,14 +5,15 @@ import {useGame} from '../../store/game.js';
 import {useText} from '../../i18n/useText.js';
 import {languages} from '../../i18n/text.js';
 import {SiteIntro} from '../../components/SiteIntro.jsx';
+import {LanguagePreferences} from '../../components/LanguagePreferences.jsx';
 import {asset} from '../../services/assets.js';
 import {audioContext,unlockAudio,toggleGameSound} from '../audio/sound.js';
 import {playStudioSignature,playVoice,stopVoice,voiceTime} from '../audio/dialogue.js';
 import {resetInput} from '../controls/input.js';
 import {openingScore} from './score.js';
 import story from './story.json';
-import english from './performances-en.json';
-import malayalam from './performances-ml.json';
+import {openingText} from './openingText.js';
+import {openingVoices} from './openingVoices.js';
 import './opening.css';
 
 const headings=['','A Quiet Evening','A Strange Discovery','The Impossible','The Adventure Begins'];
@@ -57,7 +58,7 @@ export function Opening({clock}){
       if(!score)score=openingScore();
       return score;
     }
-    const clips=useGame.getState().settings.voiceLanguage==='en'?english:malayalam;
+    let clips=openingVoices[useGame.getState().settings.voiceLanguage];
     Object.assign(clock,{beat:-1,elapsed:0,time:0,sceneTime:0,burst:0});
     unlockAudio();
     const signature=playStudioSignature();
@@ -106,6 +107,10 @@ export function Opening({clock}){
     };
     const syncVolume=()=>{const s=useGame.getState();music()?.volume(s.settings,s.openingPaused);};
     const unsub=useGame.subscribe((s,p)=>{
+      if(s.settings.voiceLanguage!==p.settings.voiceLanguage){
+        clips=openingVoices[s.settings.voiceLanguage];
+        if(story[local])change(local);
+      }
       if(s.settings!==p.settings || s.openingPaused!==p.openingPaused)syncVolume();
     });
     document.addEventListener('visibilitychange',syncVolume);
@@ -116,13 +121,13 @@ export function Opening({clock}){
     const key=e=>{
       if(e.repeat || e.ctrlKey || e.metaKey || e.altKey)return;
       if(e.key==='Tab') {
-        const buttons=[...root.current.querySelectorAll('button:not(:disabled)')];
+        const buttons=[...root.current.querySelectorAll('button:not(:disabled),select:not(:disabled)')];
         if(buttons.length && ((e.shiftKey && [root.current,buttons[0]].includes(document.activeElement)) || (!e.shiftKey && document.activeElement===buttons.at(-1)))){
           e.preventDefault();buttons[e.shiftKey?buttons.length-1:0].focus();
         }
         return;
       }
-      if(!available) return;
+      if(!available || e.target.closest?.('select')) return;
       if(beat===story.length && !paused && clock.time>.55 && !['Shift','Control','Meta','Alt'].includes(e.key)){
         e.preventDefault();finish();return;
       }
@@ -133,7 +138,7 @@ export function Opening({clock}){
   },[beat,available,paused,clock]);
   const row=story[beat], silent=settings.muted || settings.volume===0;
   function touch(e){
-    if(e.target.closest('button') || !available || paused)return;
+    if(e.target.closest('button,select,label') || !available || paused)return;
     if(scene===5){if(clock.time>.55)finish();return;}
     const bounds=root.current.getBoundingClientRect();
     actions.current.touch?.(2*(e.clientX-bounds.left)/bounds.width-1,1-2*(e.clientY-bounds.top)/bounds.height);
@@ -143,14 +148,14 @@ export function Opening({clock}){
     <div className="opening-matte" aria-hidden="true"/>
     {!available ? <SiteIntro loaded={loaded} total={total}/> :
       scene===0 ? <Studio/> : scene===5 ? <div className="opening-title"><span className="opening-diamond">✧</span><h1>Light Is<br/><em>Like Water</em></h1><p>{t('A MAGICAL ADVENTURE')}</p><button onClick={()=>{if(!paused && clock.time>.55)finish();}}>{t('PRESS ANY KEY TO CONTINUE')} <ArrowRight size={15}/></button></div> :
-      <><div className="opening-slug" key={'scene-'+scene}><i/>{t(headings[scene])}</div><div className="opening-caption" key={'line-'+beat} aria-live="polite" lang={lang}><span>{t(row[1])}</span><p>{row[lang==='ml'?4:lang==='es'?3:2]}</p></div></>}
+      <><div className="opening-slug" key={'scene-'+scene}><i/>{t(headings[scene])}</div><div className="opening-caption" key={'line-'+beat} aria-live="polite" lang={lang}><span>{t(row[1])}</span><p>{openingText(row,lang)}</p></div></>}
     <div className="opening-fade" ref={flash}/>
     {available && <div className="opening-tools">
       <button aria-label={t(paused?'Resume':'Pause opening')} title={t(paused?'Resume':'Pause opening')} onClick={togglePause}>{paused?<Play/>:<Pause/>}</button>
       <button aria-label={t(silent?'Enable sound':'Mute sound')} title={t(silent?'Enable sound':'Mute sound')} onClick={toggleGameSound}>{silent?<VolumeX/>:<Volume2/>}</button>
       <button className="opening-skip" onClick={finish}>{t('Skip intro')}<SkipForward/></button>
     </div>}
-    {available && paused && <div className="opening-pause"><button className="gold-button" onClick={togglePause}><Play size={16}/>{t('Resume')}</button></div>}
+    {available && paused && <div className="opening-pause"><div className="opening-languages"><LanguagePreferences/></div><button className="gold-button" onClick={togglePause}><Play size={16}/>{t('Resume')}</button></div>}
     {scene>=1 && scene<=4 && !paused && <button className="opening-next" onClick={()=>actions.current.advance?.()}>{t('Next line')} <ArrowRight size={15}/></button>}
     {available && <div className="opening-progress" aria-hidden="true"><i ref={progress}/></div>}
   </div>;

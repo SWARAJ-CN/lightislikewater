@@ -1,0 +1,23 @@
+Light Is Like Water — Spanish, Hindi and French voice credits
+
+The family dialogue, opening and Credits are synthesized performances of the
+game’s translated script. Articulation, pacing, pitch, pauses and levels were
+adjusted for the cast. The game distributes the resulting MP3 recordings.
+
+Kokoro-82M v1.0 by hexgrad (Apache License 2.0):
+Spanish — ef_dora, em_alex, em_santa
+Hindi — hf_alpha, hf_beta, hm_omega, hm_psi
+French — ff_siwis (Joel, Mother and Narrator)
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+https://www.apache.org/licenses/LICENSE-2.0
+
+The French voices for Father and Toto were synthesized with the Pierre speaker
+in the Piper fr_FR-upmc-medium model. The model credits the UPMC speech corpus,
+recorded by Pierre Chauvin at ISIR, Université Pierre et Marie Curie, in 2013.
+The model card identifies the corpus license as Creative Commons Attribution-
+ShareAlike 4.0 International. The synthetic performances use newly rendered
+sentences with character-specific pacing and register.
+https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/upmc/medium/MODEL_CARD
+https://github.com/marytts/upmc-pierre-data
+https://creativecommons.org/licenses/by-sa/4.0/

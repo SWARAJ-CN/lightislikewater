@@ -1,3 +1,4 @@
+import {languages,voiceCodes} from './languages.js';
 import { chapters } from './chapters.js';
 export const bindings = {
   forward: 'KeyW',
@@ -8,16 +9,29 @@ export const bindings = {
   jump: 'Space',
   run: 'ShiftLeft',
   swap: 'KeyQ',
-  board: 'KeyB'
+  board: 'KeyB',
+  mouseLook: 'KeyV',
+  household: 'KeyF',
+  cycleObject: 'KeyR'
+};
+export const frameRateOptions = [30, 60, 90, 120, 'native'];
+// Group positions are fractions of the usable travel on each axis, before mirroring.
+export const defaultHud = {
+  handedness: 'right',
+  scale: 1,
+  opacity: .9,
+  positions: { move: {x: 0, y: 1}, actions: {x: 1, y: 1}, tools: {x: .5, y: 1} }
 };
 export const defaults = {
   volume: .55,
   muted: false,
   quality: 'Auto',
+  fps: 'native',
   scale: 1,
   sensitivity: 1,
   language: 'English',
   voiceLanguage: 'ml',
+  hud: defaultHud,
   keys: {
     ...bindings
   }
@@ -40,6 +54,19 @@ export function fresh(level = 0) {
   };
 }
 export const bound = (n, min, max, fallback) => Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+function cleanHud(hud) {
+  const positions = {};
+  for (const [group, origin] of Object.entries(defaultHud.positions)) {
+    const point = hud?.positions?.[group];
+    positions[group] = {x: bound(point?.x, 0, 1, origin.x), y: bound(point?.y, 0, 1, origin.y)};
+  }
+  return {
+    handedness: hud?.handedness === 'left' ? 'left' : 'right',
+    scale: bound(hud?.scale, .8, 1.25, defaultHud.scale),
+    opacity: bound(hud?.opacity, .4, 1, defaultHud.opacity),
+    positions
+  };
+}
 export function cleanSave(input = {}) {
   const s = input || {},
     completed = [];
@@ -70,16 +97,33 @@ export function cleanSettings(raw = {}) {
     keys = {
       ...bindings
     },
-    vals = Object.keys(bindings).map(k => s.keys?.[k]);
+    saved = {...s.keys};
+  if (saved.mouseLook===undefined) {
+    // Earlier saves may already bind V to a character action.
+    const occupied=Object.values(saved);
+    saved.mouseLook=Array.from('VCFGRTXYZB',letter=>'Key'+letter).find(code=>!occupied.includes(code));
+  }
+  if (saved.household === undefined) {
+    // Preserve older bindings even when their owner already assigned F.
+    const occupied = Object.values(saved);
+    saved.household = Array.from('FGHJKLNMUTRXYVC', letter => 'Key' + letter).find(code => !occupied.includes(code));
+  }
+  if (saved.cycleObject === undefined) {
+    const occupied=Object.values(saved);
+    saved.cycleObject=Array.from('RTYUIOPASDFGHJKLZXCVBNMQWE', letter=>'Key'+letter).find(code=>!occupied.includes(code));
+  }
+  const vals = Object.keys(bindings).map(k => saved[k]);
   if (vals.every(v => /^(Key[A-Z]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right)|Digit[0-9])$/.test(v)) && new Set(vals).size === vals.length) Object.keys(keys).forEach((k, i) => keys[k] = vals[i]);
   return {
     keys,
+    hud: cleanHud(s.hud),
     quality: ['Low', 'High', 'Auto'].includes(s.quality) ? s.quality : 'Auto',
+    fps: frameRateOptions.includes(s.fps) ? s.fps : defaults.fps,
     volume: bound(s.volume, 0, 1, .55),
     scale: bound(s.scale, .5, 1.5, 1),
     sensitivity: bound(s.sensitivity, .4, 2, 1),
-    language: ['Español','മലയാളം'].includes(s.language) ? s.language : 'English',
-    voiceLanguage: s.voiceLanguage === 'en' ? 'en' : 'ml',
+    language: typeof s.language==='string' && Object.hasOwn(languages,s.language) ? s.language : defaults.language,
+    voiceLanguage: voiceCodes.includes(s.voiceLanguage) ? s.voiceLanguage : defaults.voiceLanguage,
     muted: s.muted === true
   };
 }

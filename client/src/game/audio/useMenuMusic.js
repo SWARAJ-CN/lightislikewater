@@ -8,8 +8,8 @@ export function useMenuMusic() {
   const sync = useCallback(() => {
     const audio = track.current;
     if (!audio) return;
-    const { muted, volume } = useGame.getState().settings;
-    audio.volume = volume;
+    const {settings: {muted, volume}, readingStory} = useGame.getState();
+    audio.volume = readingStory ? volume * .16 : volume;
     if (document.hidden || muted || !volume) audio.pause();
     else if (audio.paused) audio.play().catch(() => {
       // Browsers can require a user gesture. The menu button also retries.
@@ -29,7 +29,7 @@ export function useMenuMusic() {
     document.addEventListener('keydown', onGesture, true);
     document.addEventListener('visibilitychange', sync);
     const unsubscribe = useGame.subscribe((state, previous) => {
-      if (state.settings !== previous.settings) sync();
+      if (state.settings !== previous.settings || state.readingStory !== previous.readingStory) sync();
     });
     sync();
     return () => {

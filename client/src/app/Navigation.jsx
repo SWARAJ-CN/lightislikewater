@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'game-router';
 import { useGame } from '../store/game.js';
-const panels = ['chapters', 'journal', 'settings', 'controls', 'credits', 'account'];
+const panels = ['chapters', 'journal', 'settings', 'controls', 'hud', 'credits', 'developer', 'developer/donate', 'donate', 'account'];
 export function Navigation() {
   const {
       pathname

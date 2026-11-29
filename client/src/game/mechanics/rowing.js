@@ -20,7 +20,7 @@ export const passengerSeat=-.62;
 export const seatHeight=.19;
 
 export function rowingState() {
-  return {phase:0,cycling:false,port:0,starboard:0,speed:0,yawRate:0,heading:Math.PI};
+  return {phase:0,cycling:false,port:0,starboard:0,speed:0,yawRate:0,heading:0};
 }
 
 // A sculling pair can pull together, back water together, or oppose one another to turn.

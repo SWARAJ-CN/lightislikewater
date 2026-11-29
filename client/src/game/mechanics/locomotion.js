@@ -2,6 +2,43 @@ import {MathUtils, Vector2, Vector3} from 'three';
 import {slide} from './collision.js';
 
 export const height = {Toto:1.38, Joel:1.22, Mother:1.65, Father:1.79};
+const gravity = 9.81;
+
+export function beginJump(state, role, speed) {
+  if (state.jumpState !== 'grounded') return;
+  const running = MathUtils.smoothstep(speed, .8, 3.25);
+  state.preparation = MathUtils.lerp(.15, .095, running);
+  state.recovery = MathUtils.lerp(.205, .125, running);
+  state.launchSpeed = Math.sqrt(2 * gravity * height[role] * (.215 + .04 * running));
+  state.jumpTime = 0;
+  state.jumpPhase = 0;
+  state.jumpState = 'preparing';
+}
+
+// The Jump clip plants and pushes to phase .18, then touches down at .78.
+// Drive the pose and contact events from the same ballistic clock.
+export function advanceJump(state, dt) {
+  const previous = state.jumpState;
+  if (previous === 'grounded') return null;
+  state.jumpTime += dt;
+  const flight = 2 * state.launchSpeed / gravity;
+  const airTime = state.jumpTime - state.preparation;
+  if (airTime < 0) {
+    state.jumpPhase = .18 * state.jumpTime / state.preparation;
+  } else if (airTime < flight) {
+    state.jumpState = 'airborne';
+    state.jumpPhase = .18 + .60 * airTime / flight;
+    state.jump = airTime * (state.launchSpeed - .5 * gravity * airTime);
+    if (previous === 'preparing') return 'takeoff';
+  } else {
+    state.jump = 0;
+    const settle = Math.min(1, (airTime - flight) / state.recovery);
+    state.jumpState = settle < 1 ? 'landing' : 'grounded';
+    state.jumpPhase = .78 + .22 * settle;
+    if (previous === 'airborne') return 'land';
+  }
+  return null;
+}
 
 export function motor() {
   return {velocity:new Vector2(), desired:new Vector2()};
@@ -11,7 +48,10 @@ export function moveCharacter(position, motor, x, z, speed, dt, obstacles, airbo
   const beforeX=position.x, beforeZ=position.z;
   const target=motor.desired.set(x,z).clampLength(0,1).multiplyScalar(speed);
   const braking=target.lengthSq()<motor.velocity.lengthSq() || target.dot(motor.velocity)<0;
-  const acceleration=airborne ? 3.3 : braking ? 12 : 8.5;
+  // Releasing the stick in the air preserves launch momentum. A new
+  // direction can trim the jump but cannot reverse it like a planted foot.
+  if (airborne && target.lengthSq()<.0001) target.copy(motor.velocity);
+  const acceleration=airborne ? 1.8 : braking ? 12 : 8.5;
   const delta=target.sub(motor.velocity);
   const rampTime=Math.min(dt,delta.length()/acceleration);
   delta.clampLength(0,acceleration*dt);
@@ -38,13 +78,18 @@ export function advanceGait(actor, role, distance, dt) {
   const oldPace=a.pace || 0;
   a.pace=MathUtils.damp(oldPace,pace,14,dt);
   a.lean=MathUtils.damp(a.lean || 0,MathUtils.clamp((a.pace-oldPace)/Math.max(dt,.001)*.018,-.1,.10),9,dt);
-  const run=a.pace>(a.clip==='Run' ? 1.85 : 2.12);
-  a.clip=distance<.00045 ? 'Idle' : run ? 'Run' : 'Walk';
+  // The mixer samples both clips at one heel-strike phase. Match the length
+  // of each cycle to their blend so neither foot slips during acceleration.
+  a.runBlend=MathUtils.smoothstep(a.pace/height[role],1.17,1.84);
+  // At a cupboard or on the last step up to a brother, shorten the stride
+  // instead of stretching a whole walking cycle over several seconds.
+  a.strideScale=MathUtils.clamp(a.pace/(height[role]*.70),.13,1);
+  a.clip=pace<.045 ? 'Idle' : a.runBlend>=.5 ? 'Run' : 'Walk';
   const previous=a.phase || 0;
-  const phase=previous+distance/(height[role]*(run ? 1.22 : .73));
+  const phase=previous+distance/(height[role]*MathUtils.lerp(.73,1.22,a.runBlend)*a.strideScale);
   a.phase=phase%1;
   if (Math.floor(phase*2)===Math.floor(previous*2)) return null;
-  return a.phase<.5 ? 'wood-left' : 'wood-right';
+  return a.phase<.5 ? 'left' : 'right';
 }
 
 export function followTrail(sim,dt,colliders) {
@@ -60,27 +105,29 @@ export function followTrail(sim,dt,colliders) {
 }
 
 const routes={
-  Mother:[[6.9,2.57,0],[5.4,2.2,-2.3],[5.2,.45,1.8],[6.9,.55,1.55]],
-  Father:[[1.6,-4.03,Math.PI],[1.25,-2.02,-1.4],[1.42,-.36,.35],[2.66,.33,1.6],[1.65,-1.24,2.5]]
+  Mother:[[7.70,1.80,Math.PI/2],[6.9,2.57,0],[5.4,2.2,-2.3],[6.9,.55,1.55]],
+  Father:[[1.42,-.36,.049],[1.25,-2.02,-1.4],[1.6,-4.22,Math.PI],[1.65,-1.24,2.5],[2.66,.33,1.6]]
 };
 export function household(role) {
   const [x,z]=routes[role][0];
-  return {point:new Vector3(x,0,z), motor:motor(), waypoint:1, rest:role==='Mother' ? .65 : 1.3};
+  return {point:new Vector3(x,0,z), motor:motor(), waypoint:1, rest:role==='Mother' ? 9.4 : 24};
 }
 export function updateParent(actor,role,state,player,dt,obstacles,floor) {
   let contact=null;
   const route=routes[role], [x,z]=route[state.waypoint];
   const dx=x-state.point.x,dz=z-state.point.z,dist=Math.hypot(dx,dz);
   if (state.rest<=0 && dist<.16) {
-    state.rest=role==='Mother' ? 2.3 : 2.85;
+    state.rest=role==='Mother' ? (state.waypoint===0 ? 9.4 : 2.3) : 2.85;
+    if(role==='Father' && state.waypoint===0) state.rest=24;
     state.waypoint=(state.waypoint+1)%route.length;
     state.motor.velocity.set(0,0);
   }
+  state.watching=role==='Father' && state.rest>0 && state.waypoint===1;
   if (state.rest>0) {
     state.rest-=dt;
     const station=route[(state.waypoint+route.length-1)%route.length];
-    const near=state.point.distanceTo(player)<2.2;
-    turn(actor,near ? Math.atan2(player.x-state.point.x,player.z-state.point.z) : station[2],dt,2.9);
+    const near=state.point.distanceTo(player)<2.2 && !(role==='Mother' && state.waypoint===1);
+    turn(actor,near && !state.watching ? Math.atan2(player.x-state.point.x,player.z-state.point.z) : station[2],dt,2.9);
     actor.userData.clip=state.rest>.8 ? 'Interact' : 'Idle';
   } else {
     const distance=moveCharacter(state.point,state.motor,dx/Math.max(.01,dist),dz/Math.max(.01,dist),

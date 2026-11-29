@@ -35,6 +35,9 @@ export function stageScene(actors,camera,tideHeight,dt,obstacles=[]) {
     if (walkIn && time>.02 && progress<.98 && step<.22) advanceGait(actor,role,step,dt);
     else actor.userData.clip=role===speaker && time<1.0 && beat%2===0 ? 'Interact' : 'Idle';
     actor.userData.lookYaw=Math.sign(target[0]-x)*.13;
+    const other = role === speaker ? listener : speaker;
+    const rise = (height[other]-height[role])*.92;
+    actor.userData.lookPitch = MathUtils.clamp(Math.atan2(rise,Math.hypot(target[0]-x,target[1]-z)), -.32, .32);
   }
   const progress=Math.min(1,time/Math.max(.1,duration));
   const wide=beat===0 && group;

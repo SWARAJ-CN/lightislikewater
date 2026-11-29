@@ -28,8 +28,7 @@ export function World({opening}) {
   const {
       camera,
       gl,
-      scene,
-      setDpr
+      scene
     } = useThree(),
     level = useGame(s => s.save.level);
   const images=useLoader(T.TextureLoader,imageNames.map(n=>asset('/interior/'+n+'.webp')));
@@ -38,7 +37,7 @@ export function World({opening}) {
   const models=useGLTF(modelNames.map(n=>asset('/models/'+n+'.glb')),false,false);
   const apt = useMemo(()=>buildApartment(Object.fromEntries(imageNames.map((n,i)=>[n,images[i]])),
     Object.fromEntries(modelNames.map((n,i)=>[n,models[i]]))), [...images,...models]),
-    tide = useMemo(makeTide, []),
+    tide = useMemo(()=>makeTide(apt.dryStorage), [apt]),
     dusts = useMemo(dust, []),
     boat = useMemo(()=>makeBoat(images[imageNames.indexOf('oiled-timber')]), [images[imageNames.indexOf('oiled-timber')]]),
     fish = useMemo(()=>school(carpColor,carpRelief), [carpColor,carpRelief]);
@@ -55,6 +54,7 @@ export function World({opening}) {
     scene.environment=environment;
     scene.environmentIntensity=.52;
     function releaseWorld() {
+      sim.departureView?.restore();sim.departureView=null;
       if(scene.environment===environment) scene.environment=null;
       apt.dispose(); dusts.dispose(); tide.dispose(); release(boat); release(fish.root);
     }
@@ -116,11 +116,10 @@ export function World({opening}) {
     sun,
     bounce,
     camera,
-    setDpr,
     level
   }, dt), -1);
   return <><primitive object={apt.root} /><primitive object={tide.surface} /><primitive object={tide.ripples} /><primitive object={dusts.root} /><primitive object={boat} /><primitive object={fish.root} />
- <hemisphereLight args={opening ? ['#c3daff','#a07968',.87] : ['#e5eef3', '#a39483', 1.32]} /><directionalLight ref={sun} position={[2, 4.9, -3.9]} color="#ffe8c6" castShadow={get().settings.quality !== 'Low'} shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-normalBias={.025} /><pointLight ref={bounce} position={[.5, 1.4, 0]} color="#ffc26a" distance={13} />
+ <hemisphereLight args={opening ? ['#c3daff','#a07968',.87] : ['#e5eef3', '#a39483', 1.32]} /><directionalLight ref={sun} position={[2, 4.9, -3.9]} color="#ffe8c6" castShadow={get().settings.quality !== 'Low'} shadow-mapSize-width={get().settings.quality === 'High' ? 2048 : 1024} shadow-mapSize-height={get().settings.quality === 'High' ? 2048 : 1024} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-normalBias={.025} /><pointLight ref={bounce} position={[.5, 1.4, 0]} color="#ffc26a" distance={13} />
  {opening ? <OpeningStage clock={opening} world={{apt, tide, dusts, boat, fish, toto, joel, mother, father, marker, sun, bounce}} /> : <FootContacts actors={[toto,joel,mother,father]} simulation={sim}/>}
  <Actor source={cast[0]} handle={toto} /><Actor source={cast[1]} handle={joel} /><Actor source={cast[2]} handle={mother} position={[6.5, 0, 3]} /><Actor source={cast[3]} handle={father} position={[2.9, 0, -3.9]} />
  <group ref={marker}><mesh><octahedronGeometry args={[.18]} /><meshBasicMaterial color="#ffe299" /></mesh><mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[.24, .012, 6, 28]} /><meshBasicMaterial color="#e8b258" /></mesh></group></>;

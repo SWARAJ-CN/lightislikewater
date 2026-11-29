@@ -1,0 +1,51 @@
+.screen-choices {
+  margin-top: 20px;
+}
+
+.screen-choices button {
+  flex: 1 1 10rem;
+  justify-content: center;
+}
+
+.fullscreen-control {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  max-width: 70%;
+}
+
+.fullscreen-control .fullscreen-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.fullscreen-control.compact .fullscreen-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.fullscreen-notice:empty {
+  display: none;
+}
+
+.fullscreen-control .fullscreen-notice {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.fullscreen-control.compact .fullscreen-notice {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  max-width: min(16rem, 65vw);
+  padding: 9px 12px;
+  border: 1px solid #b5966266;
+  border-radius: 4px;
+  background: #09131e;
+  color: #efe4cf;
+}

@@ -1,40 +1,19 @@
-import React, { Suspense, useEffect, useRef, useMemo } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Pause, BookOpen, Users, Droplets, Minus, Plus, Ship, Compass, MapPin } from 'lucide-react';
+import { Pause, BookOpen, Users, Droplets, Minus, Plus, Ship, Compass, ChevronRight } from 'lucide-react';
 import { Opening } from '../opening/Opening.jsx';
 import { GlowPass } from '../renderer/GlowPass.jsx';
+import { AdaptiveResolution } from '../renderer/AdaptiveResolution.jsx';
+import { FrameDriver } from '../renderer/FrameDriver.jsx';
 import { World } from './World.jsx';
 import { rendererFactory, webglFactory } from '../renderer/device.js';
 import { useGame } from '../../store/game.js';
-import { act, input } from '../controls/input.js';
+import { act } from '../controls/input.js';
+import {Gamepad, useTouchControls} from '../controls/Gamepad.jsx';
 import { chapters, roman } from '../../../../shared/game-data/chapters.js';
 import {useText} from '../../i18n/useText.js';
 import {languages} from '../../i18n/text.js';
-function Touch() {
-  const t=useText();
-  const stick = useRef();
-  function drag(e) {
-    const b = e.currentTarget.getBoundingClientRect(),
-      dx = (e.clientX - b.left - b.width / 2) / 34,
-      dz = (e.clientY - b.top - b.height / 2) / 34,
-      n = Math.max(1, Math.hypot(dx, dz));
-    input.stick = [dx / n, dz / n];
-    stick.current.style.transform = 'translate(' + dx / n * 25 + 'px,' + dz / n * 25 + 'px)';
-  }
-  const end = () => {
-    input.stick = [0, 0];
-    stick.current.style.transform = 'none';
-  };
-  return <div className="touch"><div className="stick" role="application" aria-label={t("Movement joystick")} onPointerDown={e => {
-      e.currentTarget.setPointerCapture(e.pointerId);
-      drag(e);
-    }} onPointerMove={e => {
-      if (e.currentTarget.hasPointerCapture(e.pointerId)) drag(e);
-    }} onPointerUp={end} onPointerCancel={end}><i ref={stick} /></div><div className="touch-actions"><button onClick={() => act('jump')}>{t("Jump")}</button><button onPointerDown={e => {
-        e.currentTarget.setPointerCapture(e.pointerId);
-        input.running = true;
-      }} onPointerUp={() => input.running = false} onPointerCancel={() => input.running = false}>{t("Run")}</button><button onClick={() => act('interact')}>{t("Interact")}</button></div></div>;
-}
+import {spokenLine} from '../audio/captions.js';
 class CanvasGuard extends React.Component {
   state = {
     error: false, fallback: false
@@ -73,7 +52,28 @@ class CanvasGuard extends React.Component {
     });
   }
 }
-import {spokenLine} from '../audio/captions.js';
+function Subtitle({line, language}) {
+  const [previous, setPrevious] = useState(line);
+  useEffect(() => {
+    if (line || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPrevious(line);
+      return;
+    }
+    // Remove the outgoing text even when the renderer delays animation events.
+    const timeout = window.setTimeout(() => setPrevious(''), 150);
+    return () => window.clearTimeout(timeout);
+  }, [line]);
+  return <div className="subtitle-region" role="status" lang={language}>
+    {(line || previous) && <span className={'speech' + (line ? '' : ' speech-leaving')}
+      aria-hidden={line ? undefined : true}
+      onAnimationEnd={() => { if (!line) setPrevious(''); }}>
+      {spokenLine(line || previous, language)}
+    </span>}
+  </div>;
+}
+function keepButtonActivation(event) {
+  if (event.key === ' ' || event.key === 'Enter') event.stopPropagation();
+}
 export default function GameView() {
   const t=useText();
   const {
@@ -81,24 +81,32 @@ export default function GameView() {
     runId,
     save,
     settings,
-    near, propPrompt,
+    near, propPrompt, householdPrompt, householdKey, choiceIndex, choiceCount,
     distance,
     bearing,
     room,
+    cursorMode,
     ready,
     modal,
     open,
-    line,
-    atSwitch,
-    renderer
+    line, hint,
+    atSwitch
   } = useGame();
+  const touchControls = useTouchControls();
   const opening=modal==='opening';
+  const returnShade=useRef(null);
+  useLayoutEffect(()=>{
+    if(modal!=='departure') return;
+    const shade=returnShade.current;
+    return ()=>{shade?.animate?.([{opacity:1},{opacity:0}],{duration:320,easing:'ease-out'});};
+  },[modal]);
   const clock=useMemo(()=>({beat:-1, elapsed:0, time:0, sceneTime:0, pulse:0, burst:0, pulseX:0, pulseY:0}),[runId]);
   const chapter = chapters[save.level],
     task = chapter.tasks[save.step];
+  const mainPrompt = propPrompt || (near ? task.verb : '');
   useEffect(() => {
     const escape = e => {
-      if (e.key === 'Escape' && !useGame.getState().modal) {
+      if (e.key === 'Escape' && !e.repeat && !e.defaultPrevented && !useGame.getState().modal) {
         e.preventDefault();
         open('pause');
       }
@@ -106,16 +114,70 @@ export default function GameView() {
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, []);
-  const ratio = Math.min(devicePixelRatio, settings.quality === 'High' ? 2 : settings.quality === 'Low' ? .8 : 1.4) * settings.scale;
-  return <main className="game-view"><div className="game-canvas" inert={opening}><CanvasGuard opening={opening} translate={t}><Canvas gl={rendererFactory} shadows={settings.quality !== 'Low'} dpr={ratio} camera={{
+  const [adaptiveScale, setAdaptiveScale] = useState(1);
+  const renderScale = settings.scale * (settings.quality === 'Auto' ? adaptiveScale : 1);
+  const ratio = Math.min(devicePixelRatio, settings.quality === 'High' ? 2 : settings.quality === 'Low' ? .8 : 1.4) * renderScale;
+  return <main className={'game-view' + (touchControls ? ' game-view-touch' : '')}><div className="game-canvas" inert={opening}><CanvasGuard opening={opening} translate={t}><Canvas frameloop="never" gl={rendererFactory} shadows={settings.quality !== 'Low'} dpr={ratio} camera={{
           fov: 59,
           near: .06,
           far: 60
-        }} fallback={<p>{t("Enable WebGL 2 or WebGPU to explore the apartment.")}</p>}><Suspense fallback={null}><World key={runId + '-' + (opening ? 'opening' : save.level)} opening={opening ? clock : null} />{settings.quality === 'High' && <GlowPass />}</Suspense></Canvas></CanvasGuard></div><div className="lens-shade" />
+        }} fallback={<p>{t("Enable WebGL 2 or WebGPU to explore the apartment.")}</p>}><FrameDriver fps={settings.fps}/>
+        <AdaptiveResolution enabled={settings.quality === 'Auto'} fps={settings.fps} onChange={setAdaptiveScale}/>
+        <Suspense fallback={null}><World key={runId + '-' + (opening ? 'opening' : save.level)} opening={opening ? clock : null} />{settings.quality === 'High' && <GlowPass />}</Suspense></Canvas></CanvasGuard></div><div className="lens-shade" /><div ref={returnShade} className="departure-curtain departure-return" aria-hidden="true"/>
  {opening && <Opening clock={clock}/>}
- {!modal && !graphicsFailed && <><div className="hud-top"><div className="objective"><div className="eyebrow"><Compass size={12} />{t("CHAPTER")} {roman[save.level]} · {t(room || 'Living room')}</div><h3>{t(chapter.title)}</h3><p>{save.free ? t("Free exploration") : t(task.verb)}</p><small>{save.free ? t("All eight memories collected") : save.step + 1 + ' / ' + chapter.tasks.length + '   ·   ' + distance.toFixed(1) + ' m' + (save.level === 5 && save.step > 0 ? '   ·   '+t('Bearing')+' ' + (bearing || 0) + '°' : '')}</small></div><div className="hud-buttons flex items-center"><button onClick={() => open('journal')} aria-label={t("Open journal")}><BookOpen size={17} />{save.treasures.length}/8</button><button aria-label={t("Pause game")} onClick={() => open('pause')}><Pause size={17} /></button></div></div>
- {line && <div className="speech" aria-live="polite" lang={languages[settings.language]}>{spokenLine(line,languages[settings.language])}</div>}{(near || propPrompt) && <button className="interact-prompt" onClick={() => act('interact')}><kbd>{settings.keys.interact.replace('Key', '')}</kbd>{t(propPrompt || task.verb)}</button>}
- <Touch /><div className="hud-bottom"><div><button onClick={() => act('swap')}><Users size={15} />{t(save.brother)}</button>{save.level >= 3 && <button onClick={() => act('board')}><Ship size={15} />{save.sailing ? t("Leave boat") : t("Board")}</button>}</div>{save.level >= 1 && <div><button aria-label={t("Decrease light")} disabled={!atSwitch} onClick={() => act('less')}><Minus size={15} /></button><span className="key"><Droplets size={13} className="inline" /> {save.light}/4</span><button aria-label={t("Increase light")} disabled={!atSwitch} onClick={() => act('more')}><Plus size={15} /></button></div>}</div></>}
+ {!modal && !graphicsFailed && <div className="game-hud">
+   <div className="hud-top">
+     <div className="objective">
+       <div className="eyebrow">
+         <Compass size={12}/>{t('CHAPTER')} {roman[save.level]} · {t(room || 'Living room')}{touchControls && ' · ' + t(save.brother)}
+       </div>
+       <h3>{t(chapter.title)}</h3>
+       <p role="status">{t(hint || (save.free ? 'Free exploration' : task.verb))}</p>
+       <small>{save.free ? t('All eight memories collected') : <>
+         {save.step + 1} / {chapter.tasks.length} · {distance.toFixed(1)} m
+         {save.level === 5 && save.step > 0 && ' · ' + t('Bearing') + ' ' + (bearing || 0) + '°'}
+       </>}</small>
+     </div>
+     <div className="hud-buttons flex items-center">
+       <button onClick={() => open('journal')} aria-label={t('Open journal')}><BookOpen size={17}/>{save.treasures.length}/8</button>
+       <button onClick={() => open('pause')} aria-label={t('Pause game')}><Pause size={17}/></button>
+     </div>
+   </div>
+   <div className="hud-feedback">
+     <Subtitle line={line} language={languages[settings.language]}/>
+     {(mainPrompt || householdPrompt) && <div className="interaction-options">
+       {mainPrompt && <button className="interact-prompt" type="button" onClick={() => act('interact')}
+         onKeyDown={keepButtonActivation} onKeyUp={keepButtonActivation}>
+         {!touchControls && <kbd>{settings.keys.interact.replace('Key', '')}</kbd>}{t(mainPrompt)}
+       </button>}
+       {householdPrompt && <button className="interact-prompt" type="button" onClick={() => act('use:'+householdKey)}
+         onKeyDown={keepButtonActivation} onKeyUp={keepButtonActivation}>
+         {!touchControls && <kbd>{settings.keys[mainPrompt ? 'household' : 'interact'].replace('Key', '')}</kbd>}{t(householdPrompt)}
+       </button>}
+       {choiceCount>1 && <button className="interact-prompt next-object" type="button" aria-label={t('Next nearby action')}
+         title={t('Next nearby action')} onClick={()=>act('cycleObject')} onKeyDown={keepButtonActivation} onKeyUp={keepButtonActivation}>
+         {!touchControls && <kbd>{settings.keys.cycleObject.replace(/^Key|^Digit/,'')}</kbd>}
+         <span>{choiceIndex}/{choiceCount}</span><ChevronRight size={15} aria-hidden="true"/>
+       </button>}
+     </div>}
+   </div>
+   {touchControls ? <Gamepad hud={settings.hud} save={save} atSwitch={atSwitch}/> :
+     <div className="hud-bottom">
+       <div>
+         <button onClick={() => act('swap')}><Users size={15}/>{t(save.brother)}</button>
+         {save.level >= 3 && <button onClick={() => act('board')}><Ship size={15}/>{t(save.sailing ? 'Leave boat' : 'Board')}</button>}
+         <span className="mouse-look-hint" role="status">
+           {cursorMode !== 'unavailable' && <kbd>{settings.keys.mouseLook.replace(/^Key|^Digit/,'')}</kbd>}
+           {t(cursorMode === 'unavailable' ? 'Drag to look' : cursorMode === 'captured' ? 'Release cursor' : 'Mouse look')}
+         </span>
+       </div>
+       {save.level >= 1 && <div>
+         <button aria-label={t('Decrease light')} disabled={!atSwitch} onClick={() => act('less')}><Minus size={15}/></button>
+         <span className="key"><Droplets size={13} className="inline"/> {save.light}/4</span>
+         <button aria-label={t('Increase light')} disabled={!atSwitch} onClick={() => act('more')}><Plus size={15}/></button>
+       </div>}
+     </div>}
+ </div>}
  {!ready && !modal && <div className="game-loading" style={{
       pointerEvents: 'none'
     }}>{t("Entering Madrid…")}</div>}</main>;

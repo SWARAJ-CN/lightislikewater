@@ -29,6 +29,10 @@
 .opening-title p{margin:1.5em 0 2.6em}.opening-diamond{font-size:30px;color:var(--gold);margin-bottom:18px}
 .opening-player .opening-title button{font-size:10px;letter-spacing:.17em;border-width:0 0 1px;background:transparent}
 .opening-pause{z-index:3;background:#060b15a6}.opening-pause button{pointer-events:auto}
+.opening-languages{width:min(90vw,360px);padding:12px 20px;margin-bottom:16px;background:#09121bf2;border:1px solid #d7ba874d;border-radius:4px;text-align:start}
+.opening-languages .language-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.opening-languages select{color:var(--ink);background:#14222e;border:1px solid #d7ba8759;border-radius:3px;padding:5px}
+.opening-caption:lang(hi) p{font-family:'Noto Devanagari',sans-serif;line-height:1.55}
 .is-paused *{animation-play-state:paused!important}
 @keyframes ink-trail{to{stroke-dashoffset:0}}@keyframes seed-flight{0%{offset-distance:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
 @keyframes opening-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}

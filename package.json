@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:client": "npm run dev -w client",
+    "geoip:update": "node --env-file-if-exists=.env scripts/update-geoip.mjs",
     "dev:server": "npm run dev -w server",
     "build": "npm run build -w client",
     "start": "node --env-file-if-exists=.env server/server.js",

@@ -1,0 +1,57 @@
+.studio-card {
+  border: 1px solid #bca47561;
+  border-radius: 7px;
+  background: #18221d;
+  overflow: hidden;
+}
+.studio-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #bca47547;
+}
+.studio-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(14px, 3vw, 21px);
+}
+.studio-card .studio-card-signature h3 {
+  margin: 0;
+  color: #f1dfbd;
+  font: normal clamp(17px, 3.2vw, 21px)/1.2 var(--serif);
+  letter-spacing: .045em;
+}
+.studio-card .studio-card-signature p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.studio-card-signature svg { flex: none; color: var(--gold); }
+.studio-card-actions { display: flex; gap: 7px; }
+.studio-card-actions > * {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #baac885e;
+  border-radius: 50%;
+  color: #ebdfc3;
+  background: #ffffff07;
+  text-decoration: none;
+}
+.studio-card-actions .studio-card-chat { color: #b8ddbd; }
+.studio-card-handset { position: absolute; fill: currentColor; }
+.studio-card-actions .studio-card-pay { color: #edc887; border-color: #d7b77b8a; }
+.studio-card-actions > :is(:hover, :focus-visible) {
+  color: #fff1ce;
+  border-color: var(--gold);
+  background: #d6b8791f;
+}

@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User, PlayerProgress, GameSettings } from '../models/player.js';
+import { activityRouter } from './activity.js';
 import { cleanSave, cleanSettings, fresh } from '../../shared/game-data/progress.js';
 export const api = express.Router();
 const err = (status, message) => Object.assign(new Error(message), {
@@ -61,6 +62,7 @@ api.use((req, res, next) => {
   });
   next();
 });
+api.use('/activity', activityRouter(authorize));
 const attempts = new Map();
 const timer = setInterval(() => {
   for (const [key, v] of attempts) if (Date.now() > v.until) attempts.delete(key);
@@ -184,11 +186,13 @@ api.put('/player', async (req, res) => {
     },
     graphicsSettings: {
       quality: s.quality,
+      fps: s.fps,
       scale: s.scale
     },
     controlSettings: {
       keys: s.keys,
-      sensitivity: s.sensitivity
+      sensitivity: s.sensitivity,
+      hud: s.hud
     },
     language: s.language
   })]);

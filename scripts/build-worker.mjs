@@ -4,7 +4,7 @@ import {readdir,readFile,writeFile} from 'node:fs/promises';
 const dist=new URL('../client/dist/',import.meta.url);
 const hash=createHash('sha256'), files=[];
 for(const entry of (await readdir(dist,{recursive:true})).sort()) {
-  if(!/\.(?:html|js|css|webmanifest|svg|png|webp|mp3|wav|glb|hdr|woff2)$/i.test(entry) || entry==='sw.js')continue;
+  if(!/\.(?:html|js|css|webmanifest|svg|png|webp|mp4|mp3|wav|glb|hdr|woff2|txt)$/i.test(entry) || entry==='sw.js')continue;
   hash.update(entry).update(await readFile(new URL(entry,dist)));
   files.push('/'+entry);
 }

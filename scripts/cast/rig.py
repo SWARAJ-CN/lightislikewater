@@ -60,39 +60,6 @@ class Rig:
         values=np.take_along_axis(weights,indices,axis=1)
         return indices,values/values.sum(axis=1,keepdims=True)
 
-    def leg_pose(self,side,phase,running,rise):
-        # The ankle travels backward at ground speed in stance. Hip and knee
-        # angles come from the two-link solution for this actor's proportions.
-        h=self.body.a.height
-        hip,knee,ankle=[self.points[self.names.index(side+n)]/h for n in ['Thigh','Shin','Foot']]
-        upper=(knee-hip)[1:]
-        lower=(ankle-knee)[1:]
-        a,b=np.linalg.norm(upper),np.linalg.norm(lower)
-        rest_a=np.arctan2(-upper[1],-upper[0])
-        rest_b=np.arctan2(-lower[1],-lower[0])
-        stance=.40 if running else .60
-        stride=1.22 if running else .73
-        travel=stride*stance
-        if phase<stance:
-            p=phase/stance
-            z=travel*(.5-p)
-            heel=between(p,.63,1)
-            lift=.021*heel
-            pitch=-.17*(1-between(p,0,.22))+.49*heel
-        else:
-            p=(phase-stance)/(1-stance)
-            z=travel*(-.5+between(p,0,1))
-            lift=(.127 if running else .072)*np.sin(np.pi*p)**1.35+.021*(1-p)
-            pitch=.48*(1-p)-.17*p
-        z+=ankle[2]-hip[2]
-        down=hip[1]-ankle[1]+rise-lift
-        dist=np.clip(np.hypot(z,down),abs(a-b)+.001,a+b-.0001)
-        bend=np.arccos(np.clip((dist*dist-a*a-b*b)/(2*a*b),-1,1))
-        thigh=-np.arctan2(z,down)-np.arctan2(b*np.sin(bend),a+b*np.cos(bend))
-        thigh-=rest_a
-        knee_angle=bend+rest_a-rest_b
-        return thigh,knee_angle,pitch-thigh-knee_angle
-
     def seated_leg(self, side):
         # Keep the sole flat on the boards. Each child's thigh, shin and shoe
         # have different lengths, so a shared knee bend cannot plant both feet.
@@ -112,40 +79,26 @@ class Rig:
         return thigh, shin, -thigh-shin
 
     def poses(self,clip,t):
+        if clip in ('Walk','Run','Jump'):
+            return self.motion.sample(clip,t)
         phase=2*np.pi*t
         s,c=np.sin(phase),np.cos(phase)
         rots={n:[0.,0.,0.] for n in self.names}
         offset=np.zeros(3)
-        stride=clip in ('Walk','Run')
-        running=clip=='Run'
         gesture=np.sin(np.pi*t)**2
         rots['Chest']=[-.014+.017*s,.021*s,.009*c]
         rots['Head']=[.012*c,.068*np.sin(phase+.5),-.016*s]
-        if stride:
-            rots['Chest']=[.18 if running else .042,-.11*s,.027*c]
-            rots['Hips']=[.015,.10*s,-.035*c]
-            rots['Head']=[-.08 if running else -.02,.024*s,-.014*c]
-            offset[1]=(-.041 if running else -.033)+(.033 if running else .023)*(1-np.cos(2*phase))*.5
-            offset[0]=(.012 if running else .018)*s
         if clip=='Boat':
             offset[1]=.145/self.body.a.height-(1-self.hip)
             rots['Chest']=[-.04+.16*c,0,0]
-        if clip=='Jump':rots['Spine']=[.16*gesture,0,0]
         if clip=='Interact':
             rots['Chest']=[.11*gesture,-.17*gesture,0]
             rots['Head']=[.18*gesture,.14*gesture,0]
         for side,sign in [('Left',1),('Right',-1)]:
-            swing=s*sign
             # Lower the authored A pose. The clavicle moves with the arm swing.
             upper,elbow,thigh,knee,foot=.035,-.22,0.,.048,-.035
             arm_roll=-sign*(.26 if self.body.a.skirt else .295)
-            if stride:
-                upper=(.65 if running else .34)*sign*c
-                elbow=(-1.25 if running else -.28)-(.22 if running else .16)*max(0,-swing)
-                thigh,knee,foot=self.leg_pose(side,(t+(0 if sign==1 else .5))%1,running,offset[1])
-            elif clip=='Jump':
-                thigh=-.77*gesture;knee=1.12*gesture;foot=-.37*gesture;upper=-.68*gesture;arm_roll*=1-.6*gesture
-            elif clip=='Interact' and side=='Right':
+            if clip=='Interact' and side=='Right':
                 upper=-.98*gesture;elbow=-.16-.54*gesture;arm_roll=-sign*(.295-.08*gesture)
             elif clip=='Boat':
                 thigh,knee,foot=self.seated_leg(side)
@@ -153,12 +106,11 @@ class Rig:
             rots[side+'Clavicle']=[upper*.05,sign*.018*s,arm_roll*.065]
             rots[side+'UpperArm']=[upper,sign*.025,arm_roll]
             rots[side+'Forearm']=[elbow,0,-sign*.035]
-            rots[side+'Hand']=[.05 if stride else .012,sign*.065,0]
-            balance=-offset[0]/(self.ankle-self.hip) if stride else 0
-            rots[side+'Thigh']=[thigh,sign*.022,-sign*.065+balance]
+            rots[side+'Hand']=[.012,sign*.065,0]
+            rots[side+'Thigh']=[thigh,sign*.022,-sign*.065]
             rots[side+'Shin']=[knee,0,0]
             rots[side+'Foot']=[foot,0,sign*.060]
-            rots[side+'Toe']=[-.13*max(0,-swing) if stride else 0,0,0]
+            rots[side+'Toe']=[0,0,0]
             if clip=='Boat':
                 rots[side+'Thigh']=[thigh,0,0]
                 rots[side+'Foot']=[foot,0,0]

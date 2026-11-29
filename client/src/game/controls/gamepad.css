@@ -1,0 +1,264 @@
+.game-view-touch .game-hud {
+  display: flex;
+  flex-direction: column;
+}
+.game-view-touch .hud-top {
+  position: relative;
+  flex: none;
+  padding: 10px clamp(10px, 2vw, 24px) 6px;
+}
+.game-view-touch .hud-buttons button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.game-view-touch .hud-feedback {
+  position: relative;
+  inset: auto;
+  flex: none;
+  grid-template-rows: var(--prompt-row) minmax(5rem, auto);
+  gap: 4px;
+}
+.game-view-touch .subtitle-region {
+  grid-row: 2;
+  align-self: start;
+}
+.game-view-touch .speech {
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.game-view-touch .interaction-options {
+  grid-row: 1;
+}
+.game-view-touch .interact-prompt {
+  padding: 5px 14px;
+}
+
+.pad-field {
+  --pad-pixel: 1px;
+  --pad-unit: calc(var(--pad-pixel) * var(--pad-scale));
+  --pad-hit: max(calc(44 * var(--pad-pixel)), calc(49 * var(--pad-unit)));
+  --pad-gap: calc(5 * var(--pad-unit));
+  --pad-tool-height: max(calc(44 * var(--pad-pixel)), calc(45 * var(--pad-unit)));
+  --pad-edge: calc(11 * var(--pad-pixel));
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad-zone {
+  position: absolute;
+  inset: var(--pad-edge);
+  pointer-events: none;
+}
+.pad-zone-move, .pad-zone-actions {
+  bottom: calc(var(--pad-edge) + var(--pad-tool-height) + 3 * var(--pad-gap));
+}
+.pad-group {
+  position: absolute;
+  width: max-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff2d8;
+  touch-action: none;
+  pointer-events: auto;
+  opacity: var(--pad-opacity);
+  -webkit-tap-highlight-color: transparent;
+}
+.pad-stick, .pad-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff1d5;
+  background: linear-gradient(145deg, #27342fee, #0a1313ef);
+  border: max(1px, var(--pad-pixel)) solid #d6bf909c;
+  box-shadow: inset 0 calc(1 * var(--pad-pixel)) 0 #ffedc528, 0 calc(3 * var(--pad-pixel)) calc(9 * var(--pad-pixel)) #040b1055;
+  touch-action: none;
+}
+.pad-stick {
+  display: grid;
+  place-items: center;
+  width: calc(102 * var(--pad-unit));
+  height: calc(102 * var(--pad-unit));
+  border-radius: 50%;
+  background: radial-gradient(circle, #192624cc 42%, #313f398f 43%, #14211ed9 68%);
+}
+.pad-icon {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  pointer-events: none;
+  /* Tint the source silhouettes to the game's warm ivory. */
+  filter: brightness(0) invert(95%) sepia(20%) saturate(390%) hue-rotate(335deg);
+}
+.pad-direction {
+  position: absolute;
+  width: calc(12 * var(--pad-unit));
+  height: calc(12 * var(--pad-unit));
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-40 * var(--pad-unit)));
+}
+.pad-knob {
+  display: grid;
+  place-items: center;
+  width: calc(43 * var(--pad-unit));
+  height: calc(43 * var(--pad-unit));
+  border-radius: 50%;
+  border: 1px solid #ddc699ac;
+  background: linear-gradient(145deg, #6d7560, #334536);
+  box-shadow: 0 calc(3 * var(--pad-pixel)) calc(5 * var(--pad-pixel)) #04110f7a;
+  transform: translate(var(--stick-x, 0%), var(--stick-z, 0%));
+}
+.pad-knob .pad-icon { width: 45%; height: 45%; }
+.pad-stick-label {
+  position: absolute;
+  bottom: calc(2 * var(--pad-unit));
+  left: 50%;
+  transform: translate(-50%, 50%);
+  padding: calc(1 * var(--pad-pixel)) calc(7 * var(--pad-unit));
+  border-radius: 1em;
+  color: #f8efd7;
+  background: #14201ef2;
+  font: 600 calc(11 * var(--pad-unit))/1.4 var(--sans, system-ui);
+}
+.pad-actions {
+  display: grid;
+  grid-template-columns: repeat(2, max(calc(48 * var(--pad-pixel)), calc(58 * var(--pad-unit))));
+  gap: var(--pad-gap);
+}
+.pad-key {
+  min-width: 0;
+  min-height: var(--pad-hit);
+  flex-direction: column;
+  gap: calc(2 * var(--pad-unit));
+  padding: calc(3 * var(--pad-pixel));
+  border-radius: calc(13 * var(--pad-unit));
+  font: 600 max(calc(10 * var(--pad-pixel)), calc(11 * var(--pad-unit)))/1.12 var(--sans, system-ui);
+}
+.pad-key .pad-icon { width: calc(23 * var(--pad-unit)); height: calc(23 * var(--pad-unit)); }
+.pad-key span {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pad-key.pad-interact {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: calc(6 * var(--pad-unit));
+  color: #fff0c0;
+  border-color: #e2bf78;
+  background: linear-gradient(140deg, #625635ef, #353826f5);
+}
+.pad-tools {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d6bf9080;
+  border-radius: calc(15 * var(--pad-unit));
+  background: #12201ee8;
+  box-shadow: 0 2px 8px #040b103a;
+}
+.pad-tools .pad-key {
+  width: max(calc(46 * var(--pad-pixel)), calc(62 * var(--pad-unit)));
+  min-height: var(--pad-tool-height);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pad-tools .pad-key .pad-icon { width: calc(20 * var(--pad-unit)); height: calc(20 * var(--pad-unit)); }
+.pad-light {
+  padding: calc(1 * var(--pad-unit)) calc(3 * var(--pad-unit));
+  border-radius: calc(3 * var(--pad-unit));
+  background: #d8bd841a;
+  color: #ead6a7;
+  font: 600 calc(11 * var(--pad-unit))/1.4 monospace;
+}
+.pad-key:active, .pad-key[aria-pressed="true"] {
+  background: #695e3a;
+  color: #fff4d2;
+}
+.pad-key:disabled { opacity: .48; }
+.pad-group :focus-visible, button.pad-group:focus-visible { outline: 2px solid #fff1b3; outline-offset: 2px; }
+
+@media (forced-colors: active) {
+  .pad-icon { filter: none; background: white; forced-color-adjust: none; }
+}
+
+/* Editor */
+.dialog:has(.pad-editor) { width: min(760px, 100%); }
+.pad-editor-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(175px, 1fr); gap: 22px; align-items: center; }
+.pad-preview-frame {
+  width: min(100%, calc(48svh * var(--preview-ratio, 1.65)));
+  aspect-ratio: var(--preview-ratio, 1.65);
+  justify-self: center;
+  position: relative;
+  overflow: hidden;
+  background: #19201c center / cover;
+  border: 1px solid #a798775e;
+  border-radius: 10px;
+}
+.pad-field.pad-preview {
+  --pad-pixel: inherit;
+  position: absolute;
+  inset: 0;
+}
+.pad-preview .pad-group { cursor: grab; }
+.pad-preview .pad-group:active { cursor: grabbing; }
+.pad-preview .pad-group[aria-pressed="true"] {
+  z-index: 2;
+  outline: 2px dashed #f0c575;
+  outline-offset: 2px;
+}
+.pad-preview .pad-group > * { pointer-events: none; }
+.pad-editor-fields { display: grid; gap: 10px; font-size: 13px; }
+.pad-select { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pad-select select {
+  max-width: 65%;
+  border: 1px solid #a798776e;
+  border-radius: 5px;
+  color: #f1e5ca;
+  background: #142019;
+  padding: 6px;
+}
+.pad-position-select { border-top: 1px solid #a798773f; padding-top: 12px; }
+.pad-range { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 6px; }
+.pad-range output { color: #dbbf85; font-variant-numeric: tabular-nums; }
+.pad-range input { grid-column: 1 / -1; width: 100%; accent-color: #e2c086; }
+.pad-reset { margin-left: auto; }
+@media(max-width: 620px) {
+  .pad-editor-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pad-preview-frame { width: min(100%, calc(41svh * var(--preview-ratio, 1.65))); }
+}
+@media(max-width: 400px) and (orientation: portrait) {
+  .game-view-touch .hud-feedback { grid-template-rows: var(--prompt-row) minmax(6.5rem, auto); }
+}
+/* In short windows, keep the objective, subtitle and controls in separate columns. */
+@media(orientation: landscape) and (max-height: 500px) {
+  .game-view .game-hud {
+    display: grid;
+    grid-template: "objective subtitle buttons" 48px
+                   "objective subtitle prompt" minmax(48px, auto)
+                   "controls controls controls" minmax(0, 1fr)
+                   / minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2px 8px;
+    padding: 4px 8px 0;
+  }
+  .game-view .hud-top, .game-view .hud-feedback { display: contents; }
+  .game-view .objective { grid-area: objective; align-self: start; max-width: 100%; padding: 5px 8px; }
+  .game-view .objective h3 { font-size: 16px; margin: 1px 0; }
+  .game-view .objective small { margin-top: 1px; }
+  .game-view .hud-buttons { grid-area: buttons; justify-self: end; }
+  .game-view .subtitle-region { grid-area: subtitle; align-self: start; justify-self: center; max-width: 100%; }
+  .game-view .speech { font-size: 12px; padding: 4px 8px; }
+  .game-view .interaction-options { grid-area: prompt; align-self: start; justify-self: end; justify-content: end; max-width: 100%; }
+  .game-view .interact-prompt { padding: 5px 8px; }
+  .game-view .pad-field { grid-area: controls; }
+  .game-view .pad-zone-move { min-height: calc(102 * var(--pad-unit)); }
+  .game-view .pad-zone-actions { min-height: calc(2 * var(--pad-hit) + var(--pad-gap)); }
+}

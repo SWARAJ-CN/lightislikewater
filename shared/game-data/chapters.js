@@ -17,7 +17,7 @@ export const landmarks = {
   },
   shell: {
     x: -7.35,
-    z: -2.65,
+    z: -2.51,
     name: 'Garden shell'
   },
   kitchen: {
@@ -56,18 +56,18 @@ export const landmarks = {
     name: 'Hidden alcove'
   },
   compass: {
-    x: -7.3,
-    z: 2.7,
+    x: -7.75,
+    z: 3.28,
     name: 'Compass'
   },
   star: {
-    x: 8.05,
+    x: 7.49,
     z: -4.58,
     name: 'Sextant'
   },
   bed: {
-    x: -6.37,
-    z: -2.72,
+    x: -6.70,
+    z: -3.32,
     name: 'Memory box'
   }
 };
@@ -79,7 +79,7 @@ export const chapters = [{
   treasure: 'Garden shell',
   tasks: [task('photo', 'Look at the family photograph', 'Toto: Remember our courtyard? I could run all day and never touch a wall.'), task('door', 'Open the bedroom door', 'Joel: Come see what I saved from the garden.'), task('shell', 'Find Joel’s garden shell', 'Joel: Put it to your ear. Our old house is still in there.', {
     collect: true
-  }), task('kitchen', 'Explore the kitchen', 'Father: A boat? Where would we put the sea? We are off to the cinema.'), task('switch', 'Inspect the brass switch', 'Toto: This switch is warm. Listen, Joel. It sounds like rain.')]
+  }), task('kitchen', 'Explore the kitchen', 'Father: A boat? Where would we put the sea? We are off to the cinema.', {scene:'departure'}), task('switch', 'Inspect the brass switch', 'Toto: This switch is warm. Listen, Joel. It sounds like rain.')]
 }, {
   title: 'The First Discovery',
   intro: 'When the cinema lights go down, a different light comes on at home.',
@@ -167,3 +167,14 @@ export const chapters = [{
   })]
 }];
 export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
+
+const departureStep=chapters[0].tasks.findIndex(task=>task.scene==='departure');
+
+export function canReplayDeparture(save) {
+  return save.level>0 || save.step>departureStep || save.completed.includes(0);
+}
+
+export function parentsAtHome(save) {
+  return save.level===7 || (save.level===0 && save.step<=departureStep);
+}

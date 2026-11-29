@@ -4,6 +4,8 @@ import struct
 from pathlib import Path
 import numpy as np
 from .head_detail import add_head_detail
+from .hands import fit_hands, add_digits
+from .motion import BodyMotion
 from .eyes import build_eyes
 from .expression import Expression, SHAPES, oral_texture
 from .eyelids import build_lids, lid_texture
@@ -56,6 +58,7 @@ class GLB:
 
 def export_actor(path,body,rig,vertices,normals,uv,triangles,joints,weights,textures):
     glb=GLB(); acc=glb.accessor
+    vertices,normals,digits=fit_hands(body,rig,vertices,normals,triangles,joints,weights)
     packed=np.round(weights*255).astype(int)
     packed[:,0]+=255-packed.sum(axis=1)
     attrs={'POSITION':acc(vertices*body.a.height,'<f4','VEC3',True),
@@ -110,8 +113,9 @@ def export_actor(path,body,rig,vertices,normals,uv,triangles,joints,weights,text
     # The photographed shoes can have slightly different tread heights.
     rig.sole_heights={side:vertices[(vertices[:,0]*sign>0),1].min()*body.a.height
                       for side,sign in [('Left',1),('Right',-1)]}
+    rig.motion=BodyMotion(rig,vertices*body.a.height,triangles)
     for name,duration in [('Idle',3.75),('Walk',.86),('Run',.64),('Jump',.79),('Interact',1.04),('Boat',1.79)]:
-        fractions=np.linspace(0,1,33)
+        fractions=np.linspace(0,1,65 if name in ('Walk','Run','Jump') else 33)
         times=acc(fractions*duration,'<f4','SCALAR',True)
         samples=[rig.poses(name,t) for t in fractions]
         rotations=np.array([sample[0] for sample in samples])
@@ -137,4 +141,5 @@ def export_actor(path,body,rig,vertices,normals,uv,triangles,joints,weights,text
         'meshes':[face_mesh,lids,oral,cornea],
         'animations':animations,'scenes':[{'nodes':[0,body_node,lid_node,mouth_node,eyes_node]}],'scene':0}
     add_head_detail(model,glb,body,rig)
+    add_digits(glb,model,body.a.height,digits)
     glb.save(path,model)

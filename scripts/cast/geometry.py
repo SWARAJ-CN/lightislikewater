@@ -30,6 +30,11 @@ def surface_mesh(body,table):
         limb=body.field(p,x,y,z)
         k=.014 if p<=2 else .011
         field=np.minimum(field,limb)-np.maximum(k-abs(field-limb),0)**2/(4*k)
+    return triangulate_field(xs,ys,zs,field,table)
+
+
+def triangulate_field(xs,ys,zs,field,table):
+    """Share edge vertices when building a closed surface from signed grid samples."""
     nx,ny,nz=field.shape
     case=np.zeros((nx-1,ny-1,nz-1),np.uint8)
     for n,(a,b,c) in enumerate(CORNERS):

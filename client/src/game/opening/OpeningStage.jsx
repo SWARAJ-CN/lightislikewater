@@ -50,6 +50,7 @@ export function OpeningStage({clock,world}) {
       actor.rotation.set(0,(b<4?Math.PI-.20*direction:direction*.64),0);
       actor.userData.tideHeight=surface;
       actor.userData.lookYaw=direction*(b>=8?.27:.16);
+      actor.userData.lookPitch=b>=8 && b<=10 ? .15 : 0;
       actor.userData.clip=!i && b>=9 && b<=10?'Interact':(b===11 && i?'Interact':'Idle');
       if(aboard){
         const f=scene===5?1:smooth(st,i*.45,2.05+i*.45);

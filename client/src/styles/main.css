@@ -45,6 +45,17 @@ button svg {
   min-height: 100svh;
   background: #0c100f;
 }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .menu-interface, .menu-interface .welcome::backdrop {
+    cursor: url('./cursors/needle.png') 3 2, default;
+  }
+  .menu-interface :is(button:enabled, a[href], select:enabled, input[type="range"]:enabled) {
+    cursor: url('./cursors/needle-lit.png') 3 2, pointer;
+  }
+  .menu-interface .auth-form input {
+    cursor: text;
+  }
+}
 .hero {
   position: relative;
   isolation: isolate;
@@ -60,7 +71,21 @@ button svg {
   z-index: -2;
 }
 .hero-art {
-  background: url('/art/golden-voyage.webp') no-repeat center 48%/cover;
+  --voyage-position: center 48%;
+  background: url('/art/golden-voyage.webp') no-repeat var(--voyage-position)/cover;
+  pointer-events: none;
+}
+.voyage-motion {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--voyage-position);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.voyage-motion.has-frame {
+  opacity: 1;
 }
 .hero-overlay {
   z-index: -1;
@@ -69,7 +94,9 @@ button svg {
 .topbar {
   position: absolute;
   inset: 0 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  column-gap: clamp(8px,2vw,32px);
   align-items: center;
   justify-content: space-between;
   height: 77px;
@@ -96,12 +123,10 @@ button svg {
   color: var(--gold);
 }
 .topbar nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
+  justify-self: center;
   height: 100%;
-  gap: 31px;
+  gap: clamp(4px,1vw,18px);
 }
 .topbar nav :is(button,.nav-active),.header-tools button,.menu-foot button,.quiet-button {
   display: inline-flex;
@@ -113,7 +138,11 @@ button svg {
 .topbar nav :is(button,.nav-active) {
   position: relative;
   color: #c6c5b8;
-  font-size: 13px;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
 }
 .topbar nav :is(button,.nav-active).nav-active {
   color: #e7c88d;
@@ -130,8 +159,24 @@ button svg {
 .header-tools {
   display: flex;
   align-items: center;
-  gap: 17px;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  justify-self: end;
+  border-radius: 5px;
+  background: #0b1512bc;
+  box-shadow: inset 0 0 0 1px #e7d0a52b;
   color: #ece7db;
+}
+.header-tools > button {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 4px;
+}
+.header-tools > button:hover {
+  background-color: #1017138c;
 }
 .header-tools i {
   height: 17px;
@@ -139,8 +184,16 @@ button svg {
   background: #ffffff3b;
 }
 .header-tools .profile {
-  font-size: 12px;
+  min-width: 44px;
+  padding: 0 9px;
+  font-size: 14px;
   gap: 7px;
+}
+.profile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 13ch;
 }
 .hero-copy {
   margin: 57px var(--pad) 0;
@@ -218,7 +271,8 @@ h1,h2,h3,p {
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 17px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 26px;
 }
 .gold-button,.secondary {
@@ -242,7 +296,23 @@ h1,h2,h3,p {
   filter: brightness(1.12);
 }
 .hero-actions .gold-button svg:last-child {
-  margin-left: 12px;
+  margin-left: 5px;
+}
+.hero-actions :is(.gold-button,.quiet-button) {
+  min-height: 54px;
+  padding: 10px clamp(17px,2vw,28px);
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.hero-actions .quiet-button {
+  border: 1px solid #d4bd884f;
+  border-radius: 4px;
+  background: #101915b8;
+}
+.hero-actions .quiet-button:hover {
+  background: #1d251dd9;
+  border-color: #dcc389a6;
 }
 .quiet-button {
   color: #d8d8cd;
@@ -429,7 +499,15 @@ h1,h2,h3,p {
   align-items: center;
 }
 .menu-foot>div {
-  gap: 23px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.menu-foot button {
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 8px;
+  font-size: 13px;
 }
 .online-dot {
   width: 5px;
@@ -496,6 +574,40 @@ h1,h2,h3,p {
   border-left: 2px solid #b99c60;
   padding-left: 15px;
 }
+.credits-story {
+  display: flow-root;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+.dialog .credits-story p {
+  color: #e2ddce;
+  font: 18px/1.62 var(--serif);
+  margin: 14px 0 0;
+}
+.dialog .credits-story:lang(ml) p {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.dialog .credits-story:lang(hi) p {
+  font: 16px/1.85 'Noto Devanagari', sans-serif;
+}
+.credits-read {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 15px 0 5px 12px;
+  border: 1px solid #d7b77b8a;
+  border-radius: 50%;
+  color: var(--gold);
+  background: #d6b87915;
+}
+.credits-read:is(:hover,:focus-visible) { background: #d6b87930; }
+.credits-story small { display: block; margin-top: 12px; }
+.control-icon-sources { margin-top: 22px; color: var(--muted); font-size: 13px; }
+.control-icon-sources summary { cursor: pointer; padding-block: 8px; }
 .secondary {
   border: 1px solid #b8b28c55;
   background: #ffffff06;
@@ -628,6 +740,12 @@ h1,h2,h3,p {
 .game-canvas canvas {
   touch-action: none;
 }
+.game-hud {
+  --prompt-row: minmax(3.5rem, auto);
+  position: absolute;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  pointer-events: none;
+}
 .hud-top,.hud-bottom {
   position: absolute;
   left: 0;
@@ -693,14 +811,28 @@ h1,h2,h3,p {
   gap: 7px;
   align-items: center;
 }
-.speech {
+.hud-feedback {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 83px;
-  max-width: 640px;
+  inset: auto 0 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto var(--prompt-row);
+  justify-items: center;
+  align-items: center;
+  gap: 6px;
+}
+.subtitle-region {
+  grid-row: 1;
+  max-width: min(90%, 640px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.speech {
+  display: block;
   width: max-content;
-  max-width: min(72%,640px);
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-align: center;
   font: 17px/1.4 var(--serif);
   color: #fff2d8;
@@ -708,14 +840,31 @@ h1,h2,h3,p {
   border: 1px solid #b1a07850;
   border-radius: 4px;
   padding: 9px 16px;
-  pointer-events: none;
+}
+.speech-leaving {
+  animation: subtitle-out 140ms ease-out both;
+}
+@keyframes subtitle-out {
+  to { opacity: 0; }
+}
+.interaction-options {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 94%;
 }
 .interact-prompt {
-  position: absolute;
-  top: 65%;
-  left: 50%;
-  transform: translateX(-50%);
+  max-width: 100%;
+  min-height: 44px;
+  pointer-events: auto;
   color: #ffe3ab;
+}
+.next-object {
+  gap: 4px;
+  padding-inline: 8px;
+  font-variant-numeric: tabular-nums;
 }
 .game-loading {
   position: absolute;
@@ -779,14 +928,33 @@ h1,h2,h3,p {
     padding: 11px 0;
   }
 }
-@media(max-width:800px) {
+@media(max-width:980px) {
+  .topbar {
+    grid-template-columns: auto minmax(0,1fr);
+    grid-template-rows: auto 44px;
+    height: auto;
+    padding-top: max(5px,env(safe-area-inset-top));
+  }
   .topbar nav {
-    gap: 15px;
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 3px;
   }
   .topbar nav :is(button,.nav-active) {
-    gap: 5px;
-    font-size: 12px;
+    gap: 6px;
+    font-size: 13px;
+    padding: 0 9px;
   }
+  .header-tools {grid-row: 1; grid-column: 2}
+  .header-tools i {display: none}
+}
+@media(min-width:601px) and (max-width:980px) {
+  .hero {min-height: 490px}
+  .hero-copy {margin-top: 102px}
+}
+@media(max-width:800px) {
   .chapter-card {
     flex-basis: calc((100% - 30px)/3);
   }
@@ -800,7 +968,7 @@ h1,h2,h3,p {
     font-size: 83px;
   }
   .hero-art {
-    background-position: 61% center;
+    --voyage-position: 61% center;
   }
 }
 @media(max-width:600px) {
@@ -808,7 +976,7 @@ h1,h2,h3,p {
     --pad: 20px;
   }
   .topbar {
-    height: 64px;
+    column-gap: 4px;
   }
   .brand {
     font-size: 18px;
@@ -821,26 +989,23 @@ h1,h2,h3,p {
     font-size: 6px;
   }
   .topbar nav {
-    position: static;
-    transform: none;
-    gap: 13px;
-    margin-left: auto;
-    margin-right: 14px;
+    justify-content: space-between;
+    gap: 0;
   }
   .topbar nav :is(button,.nav-active) {
-    font-size: 0;
-    gap: 0;
+    padding: 0 3px;
+    font-size: clamp(12px,3vw,14px);
+    gap: 4px;
   }
   .topbar nav :is(button,.nav-active) svg {
     width: 17px;
     height: 17px;
   }
   .header-tools {
-    gap: 9px;
+    gap: 0;
   }
-  .header-tools i,.profile span {
-    display: none;
-  }
+  .header-tools .profile {padding: 0 5px;gap: 4px;}
+  .profile span {max-width: min(11ch,25vw);}
   .hero {
     min-height: 540px;
     height: 67svh;
@@ -848,8 +1013,7 @@ h1,h2,h3,p {
     align-items: flex-end;
   }
   .hero-art {
-    background-position: 66% 34%;
-    background-size: auto 100%;
+    --voyage-position: 82% 34%;
   }
   .hero-overlay {
     background: linear-gradient(0deg,#0c100f,rgba(7,13,11,.62) 28%,transparent 72%),linear-gradient(90deg,#09110daa,transparent 88%),linear-gradient(180deg,#0b130faf,transparent 22%);
@@ -875,6 +1039,8 @@ h1,h2,h3,p {
   .hero-actions .gold-button {
     padding: 0 15px;
   }
+  .hero-actions :is(.gold-button,.quiet-button) {min-height: 50px;font-size: 14px}
+  .hero-actions .gold-button {gap: 9px}
   .atlas {
     padding-top: 10px;
   }
@@ -895,10 +1061,12 @@ h1,h2,h3,p {
     font-size: 9px;
   }
   .menu-foot {
-    font-size: 10px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
   }
   .menu-foot>div {
-    gap: 11px;
+    gap: 0 6px;
   }
   .dialog {
     padding: 22px;
@@ -937,8 +1105,6 @@ h1,h2,h3,p {
     padding: 7px;
   }
   .speech {
-    bottom: 145px;
-    max-width: 90%;
     font-size: 14px;
   }
 }
@@ -972,17 +1138,13 @@ h1,h2,h3,p {
   }
   .touch-actions {
     display: grid;
+    touch-action: none;
     grid-template-columns: auto auto;
     gap: 6px;
   }
-  .speech {
-    bottom: 157px;
-  }
-  .interact-prompt {
-    top: 56%;
-  }
 }
 @media(prefers-reduced-motion:reduce) {
+  .voyage-motion { visibility: hidden; }
   *,*::before,*::after {
     scroll-behavior: auto!important;
     animation-duration: .001s!important;
@@ -1006,6 +1168,15 @@ h1,h2,h3,p {
   justify-content: center;
   padding: 22px;
 }
+.departure-curtain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #070b09;
+  opacity: 0;
+}
+.cinema:focus { outline: none; }
+.departure-return { z-index: 18; }
 .cinema-caption {
   text-align: center;
   animation: caption-in .6s ease-out;
@@ -1097,8 +1268,23 @@ h1,h2,h3,p {
 .welcome::backdrop {background:#07100cd1;backdrop-filter:blur(8px)}
 .welcome-actions {display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 12px}
 .welcome small {color:#b5b8ab}
+.mouse-look-hint {display:none}
+@media (hover:hover) and (pointer:fine) {
+  .mouse-look-hint {display:inline-flex;gap:.35rem;align-items:center;padding:.32rem .5rem;color:#f2e8d4;background:#18201ecc;border-radius:.2rem;font-size:.72rem}
+}
 .welcome .auth-form {margin-bottom:12px}
 html:lang(ml) :is(button,small,h2,h3,strong,label,span,p,option,select,nav,figcaption,div.eyebrow) {font-family:'Noto Malayalam',sans-serif;letter-spacing:normal;line-height:1.48}
+@font-face {
+  font-family:'Noto Devanagari';
+  src:url('/fonts/noto-devanagari.woff2') format('woff2');
+  font-weight:400 700;
+  font-display:swap;
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A;
+}
+html:lang(hi) :is(button,small,h1,h2,h3,strong,label,span,p,option,select,nav,figcaption,div.eyebrow),
+.language-choice option:lang(hi) {font-family:'Noto Devanagari',sans-serif;letter-spacing:normal;line-height:1.5}
+.language-choice option:lang(ml) {font-family:'Noto Malayalam',sans-serif}
+html[lang] .language-choice select {max-width:55%;font-family:system-ui,'Noto Devanagari','Noto Malayalam',sans-serif}
 @media(max-width:850px){.home-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.home-chapters{gap:10px}.home-chapters .card-info{left:10px;right:6px;bottom:9px}.home-chapters .card-info strong{font-size:16px}.home-chapters .chapter-card{aspect-ratio:1.55}}
 

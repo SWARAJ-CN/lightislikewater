@@ -34,7 +34,7 @@ export function keepsakes({block,ball,round,shape,decor,walnut,cream}) {
     ball(x,y,z,r,r*.65,r*.40,brass,g);
     block(x,y,z+r*.38,r*1.20,r*.15,r*.10,dark,g).rotation.z=Math.PI/5;
   }
-  function portrait(g) {
+  function portrait(g,tabletop) {
     const front=new T.Group();front.name='Courtyard photograph';front.position.set(0,1.15,0);
     front.rotation.set(-.12,Math.PI-.25,0,'YXZ');g.add(front);
     block(0,0,0,.60,.408,.037,walnut,front);
@@ -47,6 +47,8 @@ export function keepsakes({block,ball,round,shape,decor,walnut,cream}) {
       block(0,sign*.186,.028,.57,.009,.006,brass,front);
     }
     block(0,-.094,-.070,.046,.237,.018,walnut,front).rotation.x=.46;
+    front.updateWorldMatrix(true,true);
+    front.position.y+=tabletop-new T.Box3().setFromObject(front,true).min.y;
   }
   function compass(g) {
     round(0,0,0,.143,.05,.143,brass,g);
@@ -54,16 +56,20 @@ export function keepsakes({block,ball,round,shape,decor,walnut,cream}) {
     dial.rotation.x=-Math.PI/2;
     rim(g,0,.032,0,.138,.008).rotation.x=Math.PI/2;
     rim(g,0,.020,.163,.028,.006).rotation.x=Math.PI/2;
+    const spindle=new T.Group();g.add(spindle);g.userData.needle=spindle;
     for(const side of [-1,1]){
       const face=new T.Shape();
       face.moveTo(-.012,0);face.lineTo(0,.108*side);face.lineTo(.012,0);face.closePath();
-      const needle=shape(new T.ShapeGeometry(face),0,.037,0,1,1,1,side>0?'#91382d':steel,g);
+      const needle=shape(new T.ShapeGeometry(face),0,.037,0,1,1,1,side>0?'#91382d':steel,spindle);
       needle.material.side=T.DoubleSide;needle.rotation.set(-Math.PI/2,0,.34);
     }
     round(0,.043,0,.012,.011,.012,brass,g);
   }
   function sextant(g) {
-    const frame=new T.Group();g.add(frame);frame.rotation.z=.32;
+    round(0,-.125,0,.073,.013,.058,dark,g);
+    round(0,-.114,0,.060,.010,.048,brass,g);
+    round(0,-.088,0,.019,.045,.019,brass,g);
+    const frame=new T.Group();g.add(frame);frame.rotation.z=.32;g.userData.frame=frame;
     const cy=.12,r=.216,start=-Math.PI*.71,sweep=Math.PI*.435;
     rim(frame,0,cy,0,r,.012,brass,sweep).rotation.z=start;
     for(const a of [start,start+sweep*.48,start+sweep]){
@@ -81,13 +87,23 @@ export function keepsakes({block,ball,round,shape,decor,walnut,cream}) {
     rail(frame,[.049,-.045,-.020],[.079,.049,-.020],.019,walnut);
   }
   function chest(g) {
-    block(0,-.012,0,.48,.21,.31,walnut,g);
-    block(0,.113,0,.49,.07,.322,walnut,g);
+    block(0,-.108,0,.48,.022,.31,walnut,g);
+    block(0,-.091,0,.444,.010,.274,'#67473c',g);
+    for(const sign of [-1,1]){
+      block(sign*.231,-.007,0,.018,.20,.31,walnut,g);
+      block(0,-.007,sign*.146,.445,.20,.018,walnut,g);
+    }
+    const lid=new T.Group();
+    lid.position.set(0,.093,-.156);
+    g.add(lid);g.userData.lid=lid;
+    block(0,.020,.156,.49,.07,.322,walnut,lid);
     for(const side of [-1,1]){
-      block(side*.174,.034,-.161,.026,.255,.012,brass,g);
-      block(side*.174,.150,0,.026,.009,.33,brass,g);
-      block(side*.174,.034,.161,.026,.255,.012,brass,g);
-      for(const y of [-.067,.112])screw(g,side*.174,y,.171,.009);
+      block(side*.174,-.002,-.161,.026,.183,.012,brass,g);
+      block(side*.174,.057,.156,.026,.009,.33,brass,lid);
+      block(side*.174,-.002,.161,.026,.183,.012,brass,g);
+      block(side*.174,.020,.317,.026,.069,.012,brass,lid);
+      screw(g,side*.174,-.067,.171,.009);
+      screw(lid,side*.174,.019,.327,.009);
     }
     block(0,.069,.163,.057,.070,.015,brass,g);
     ball(0,.067,.174,.006,.009,.003,dark,g);
